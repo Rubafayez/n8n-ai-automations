@@ -1,0 +1,584 @@
+{
+  "name": "Video Script",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "048951a0-13fd-4414-9639-c0abcc3087ad",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "position": [
+        -256,
+        -32
+      ],
+      "typeVersion": 1.2,
+      "webhookId": "65520f00-0223-4a30-af82-0cf6c4e6bd8a",
+      "credentials": {
+        "telegramApi": {
+          "id": "ItSYXg8chiZqdWj8",
+          "name": "Telegram account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nreturn items.map(item => {\n  const text = item.json.message?.text;\n\n  if (!text) {\n    throw new Error(\"ارسل رابط فيديو فقط\");\n  }\n\n  return {\n    json: {\n      chatId: item.json.message.chat.id,\n      videoUrl: text\n    }\n  };\n});"
+      },
+      "id": "02845b06-9948-48ec-8417-272c97aba4e6",
+      "name": "Parse Link",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        -96,
+        -32
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.creatomate.com/v2/renders",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 8baae159b0bf4a8489523e9928b9a1c4e011b13134d8773053a988d508d1d7b979bc738e65309fa4835a00df73a96cfd"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"template_id\": \"e1ab8454-6969-4fb5-8029-99156d531394\",\n  \"modifications\": {\n    \"Video.source\": \"{{$json.videoUrl}}\"\n    \n  },\n  \"output_format\": \"jpg\"\n}",
+        "options": {}
+      },
+      "id": "364d7199-de30-4900-8a91-6043b87f11f8",
+      "name": "Extract Frame",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        64,
+        -32
+      ],
+      "typeVersion": 4.4
+    },
+    {
+      "parameters": {
+        "jsCode": "const description = $json.content?.parts?.[0]?.text || $json.text || '';\n\nif (!description) {\n  throw new Error('ما وصل وصف من Vision AI');\n}\n\nreturn [\n  {\n    json: {\n      description\n    }\n  }\n];"
+      },
+      "id": "4f676588-fce2-4993-8074-30e6052c7999",
+      "name": "Extract Description",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        992,
+        -32
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "operation": "sendAudio",
+        "chatId": "={{$('Parse Link').first().json.chatId}}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "id": "8b4e1f90-62f5-4cb2-80b5-a6c3aac80be0",
+      "name": "Upload Audio",
+      "type": "n8n-nodes-base.telegram",
+      "position": [
+        1840,
+        -32
+      ],
+      "typeVersion": 1.2,
+      "webhookId": "a93428d9-883c-470e-b15a-a9db7c080033",
+      "credentials": {
+        "telegramApi": {
+          "id": "ItSYXg8chiZqdWj8",
+          "name": "Telegram account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const fileId = $json.result?.audio?.file_id || $json.audio?.file_id;\n\nif (!fileId) {\n  throw new Error('ما لقيت audio file_id');\n}\n\nreturn [\n  {\n    json: {\n      audioFileId: fileId\n    }\n  }\n];"
+      },
+      "id": "a6c54a69-aa86-44f0-b7e4-5e3906a791a7",
+      "name": "Get Audio ID",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2048,
+        -32
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "url": "=https://api.telegram.org/botYOUR_TELEGRAM_BOT_TOKEN/getFile?file_id={{$json.audioFileId}}",
+        "options": {}
+      },
+      "id": "b8057bee-f356-4059-8fc9-da154e01ebe3",
+      "name": "Get Audio URL",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2448,
+        -32
+      ],
+      "typeVersion": 4.4
+    },
+    {
+      "parameters": {
+        "jsCode": "const filePath = $json.result.file_path;\n\nreturn [\n  {\n    json: {\n      audioUrl: \"https://api.telegram.org/file/botYOUR_TELEGRAM_BOT_TOKEN/\" + filePath\n    }\n  }\n];"
+      },
+      "id": "1ef1104e-f0c2-4242-8532-2759c29b5d18",
+      "name": "Build Audio URL",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        2656,
+        -32
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.creatomate.com/v2/renders",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 8baae159b0bf4a8489523e9928b9a1c4e011b13134d8773053a988d508d1d7b979bc738e65309fa4835a00df73a96cfd"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"output_format\": \"mp4\",\n  \"frame_rate\": 30,\n  \"width\": 1080,\n  \"height\": 1920,\n  \"elements\": [\n    {\n      \"type\": \"video\",\n      \"source\": \"{{$node['Parse Link'].json.videoUrl}}\",\n      \"track\": 1,\n      \"fit\": \"cover\",\n      \"volume\": 0\n    },\n    {\n      \"type\": \"audio\",\n      \"source\": \"{{$node['Build Audio URL'].json.audioUrl}}\",\n      \"track\": 2\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "4378fe82-081f-4e8b-9593-b64d6bac2f7d",
+      "name": "Merge Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        2848,
+        -32
+      ],
+      "typeVersion": 4.4
+    },
+    {
+      "parameters": {
+        "url": "=https://api.creatomate.com/v2/renders/{{$json.id}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": " Bearer 8baae159b0bf4a8489523e9928b9a1c4e011b13134d8773053a988d508d1d7b979bc738e65309fa4835a00df73a96cfd"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        528,
+        -32
+      ],
+      "id": "e83076bd-4093-43bd-8ec1-13f16e1faa78",
+      "name": "Check Render"
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3056,
+        -32
+      ],
+      "id": "8609fa3a-f161-4d17-9189-4a12eac709e5",
+      "name": "Wait",
+      "webhookId": "27def4a4-60f9-4f2c-bcb4-cb4a600d61a6"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.creatomate.com/v2/renders/{{$json.id}}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 8baae159b0bf4a8489523e9928b9a1c4e011b13134d8773053a988d508d1d7b979bc738e65309fa4835a00df73a96cfd"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3264,
+        -32
+      ],
+      "id": "dbacddc0-24aa-4872-ba9f-7ffa49266050",
+      "name": "Check Render1"
+    },
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3648,
+        -32
+      ],
+      "id": "e0499aa7-5350-4fc7-a0bc-86fed45df2e2",
+      "name": "Send a video",
+      "webhookId": "09480eab-48c8-42d3-a6fc-1558b2c69821",
+      "credentials": {
+        "telegramApi": {
+          "id": "ItSYXg8chiZqdWj8",
+          "name": "Telegram account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        272,
+        -32
+      ],
+      "id": "fd90112c-d7f0-4420-a915-026ba9509695",
+      "name": "Wait1",
+      "webhookId": "9fa53167-ad5c-4c5a-a51c-ecaa57859788"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "text": "Describe this image in detail",
+        "imageUrls": "={{ $json.modifications['Video.source'] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        784,
+        -32
+      ],
+      "id": "339c0272-f8bd-42d5-86a0-4aca3bbfe320",
+      "name": "Analyze an image",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "O3iL6PTHgdTmItQC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=أنت معلق صوتي محترف. اكتب النص السردي فقط ليتم قراءته كتعليق صوتي مباشرة. مهم جداً وممنوع منعاً باتاً: لا تكتب أي ملاحظات إخراجية، لا تصف المشهد، ولا تكتب كلمات مثل (المعلق، الموسيقى، الكاميرا، المشهد). لا تضف أي عناوين أو تنسيقات. أريد النص الخام الذي سينطق فقط {{ $json.description }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        1264,
+        -32
+      ],
+      "id": "a505bd5e-8ca3-481f-9054-a96bef66fc92",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "O3iL6PTHgdTmItQC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "speech",
+        "voice": {
+          "__rl": true,
+          "value": "IKne3meq5aSn9XLyUdCD",
+          "mode": "list",
+          "cachedResultName": "Charlie - Deep, Confident, Energetic"
+        },
+        "text": "={{ $json.content.parts[0].text }}",
+        "additionalOptions": {},
+        "requestOptions": {}
+      },
+      "type": "@elevenlabs/n8n-nodes-elevenlabs.elevenLabs",
+      "typeVersion": 1,
+      "position": [
+        1632,
+        -32
+      ],
+      "id": "4d128cb9-ef6c-4588-8770-17a70c05eabf",
+      "name": "Convert text to speech",
+      "credentials": {
+        "elevenLabsApi": {
+          "id": "oeFtO8f0BphUfkIC",
+          "name": "ElevenLabs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        3472,
+        -32
+      ],
+      "id": "de48e01a-0473-4f5b-8564-3d386001b269",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Parse Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Link": {
+      "main": [
+        [
+          {
+            "node": "Extract Frame",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Frame": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Description": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload Audio": {
+      "main": [
+        [
+          {
+            "node": "Get Audio ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Audio ID": {
+      "main": [
+        [
+          {
+            "node": "Get Audio URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Audio URL": {
+      "main": [
+        [
+          {
+            "node": "Build Audio URL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Audio URL": {
+      "main": [
+        [
+          {
+            "node": "Merge Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Render": {
+      "main": [
+        [
+          {
+            "node": "Analyze an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge Video": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Check Render1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Render1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Check Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze an image": {
+      "main": [
+        [
+          {
+            "node": "Extract Description",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Convert text to speech",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert text to speech": {
+      "main": [
+        [
+          {
+            "node": "Upload Audio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Send a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b3e72109-a770-490f-84f5-59a9c1b43072",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "535b87cf8f360a16c4b306721014f605b37b9c4ba1a7eb5f5d19b5cbde6ecdc9"
+  },
+  "id": "4F1Zj0nkbUNfbUX6",
+  "tags": []
+}

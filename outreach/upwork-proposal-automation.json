@@ -1,0 +1,1022 @@
+{
+  "name": "Upwork",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -416,
+        4752
+      ],
+      "id": "95bf1f3d-1ff7-4c30-8dce-43645ec3b825",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Upwork",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hGSWJQGv9fkp_iLaViuAMLIFiLAh3OWXXldXKsTowuo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hGSWJQGv9fkp_iLaViuAMLIFiLAh3OWXXldXKsTowuo/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Job_id",
+              "lookupValue": "={{ $('Loop Over Items1').item.json.jobId }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        4832
+      ],
+      "id": "065bc999-b1b7-4062-b185-22e76a623d7f",
+      "name": "Get row(s) in sheet1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "52cc5092-b8a0-4bd5-9f15-a9478ff62b80",
+              "leftValue": "={{ $json.Job_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        4848
+      ],
+      "id": "24e12fe4-96ba-46fe-8f81-8f1069b97648",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "datasetId": "={{ $json.defaultDatasetId }}",
+        "offset": {},
+        "limit": 10,
+        "options": {}
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -704,
+        4752
+      ],
+      "id": "d0ba8449-f1fe-45a3-bbde-61e49cc98c0e",
+      "name": "Get dataset items2",
+      "credentials": {
+        "apifyApi": {
+          "id": "kpnPFDJzAHQLd5px",
+          "name": "Apify account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "actorId": {
+          "__rl": true,
+          "value": "=FlbDgNCfA8bOdFQWT",
+          "mode": "id"
+        },
+        "customBody": "{\n  \"query\": \"(n8n OR api OR automation OR app development)\",\n  \"minBudget\": 500,\n  \"maxResults\": 10\n}\n"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        -912,
+        4752
+      ],
+      "id": "29dc94af-97d4-49ec-b25d-ad892ecf7a99",
+      "name": "Run an Actor2",
+      "credentials": {
+        "apifyApi": {
+          "id": "jShndkmkp4H47Zhi",
+          "name": "Apify account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 20
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -1152,
+        4752
+      ],
+      "id": "42ea1726-0465-4105-9508-293d68ca52a4",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Upwork",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hGSWJQGv9fkp_iLaViuAMLIFiLAh3OWXXldXKsTowuo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hGSWJQGv9fkp_iLaViuAMLIFiLAh3OWXXldXKsTowuo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job_id": "={{ $('Loop Over Items1').item.json.jobId }}",
+            "Job_title": "={{ $('Loop Over Items1').item.json.title }}",
+            "job_Description": "={{ $('Loop Over Items1').item.json.description }}",
+            "Date": "={{ $('Loop Over Items1').item.json.publishTime }}",
+            "Found": "={{ $('Loop Over Items1').item.json.scrapedAt }}",
+            "Job_URL": "={{ $('Loop Over Items1').item.json.url }}",
+            "Salary": "={{ $('Loop Over Items1').item.json.budgetAmount }}",
+            "Experience": "={{ $('Loop Over Items1').item.json.experienceLevel }}",
+            "Payment_Type": "={{ $('Loop Over Items1').item.json.jobType }}",
+            "Location": "={{ $('Loop Over Items1').item.json.clientCountry }}",
+            "Score": "={{ $('Loop Over Items1').item.json.clientRating }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Job_id",
+              "displayName": "Job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job_title",
+              "displayName": "Job_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_Description",
+              "displayName": "job_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Found",
+              "displayName": "Found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job_URL",
+              "displayName": "Job_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Experience",
+              "displayName": "Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Payment_Type",
+              "displayName": "Payment_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ai Score",
+              "displayName": "Ai Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score Reason",
+              "displayName": "Score Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "business_hack_discovery",
+              "displayName": "business_hack_discovery",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "proposal",
+              "displayName": "proposal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        4832
+      ],
+      "id": "59c2411f-75dc-4fc0-9974-5a16f4d56fcb",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ad4c53d-437b-41a0-8f20-f9ca3850c593",
+              "name": "my_profile",
+              "value": "I represent Althuraya Ventures, a premium tech agency specializing in building end-to-end digital products, mobile applications, web platforms, and custom operational systems (ERP/CRM). Our greatest competitive advantage is our deep expertise in AI and Automation (including AI Agents, n8n workflows, RAG systems, and LLM integrations). We don't just write code; we architect scalable, intelligent solutions that transform businesses and solve complex operational challenges.",
+              "type": "string"
+            },
+            {
+              "id": "4796c468-ed53-41a8-9dbb-ac5ebe9c0794",
+              "name": "scoring_rubric",
+              "value": "=Rate the job out of 5 points based on these criteria:\n+2 points if the job involves AI integration (AI Agents, RAG, LLM) or Workflow Automation (n8n, Make).\n+2 points if the job requires building a comprehensive Mobile App, Web Platform, or custom ERP/CRM system.\n+1 point if the client emphasizes a need for a high-quality, long-term scalable architecture rather than a quick fix.\n-2 points if the job is a very simple, low-budget task (like basic WordPress edits) that doesn't utilize our advanced engineering capabilities.\n",
+              "type": "string"
+            },
+            {
+              "id": "0fd24eae-eb12-4a3f-9e26-9279f33ce2b5",
+              "name": "project_links",
+              "value": "=- Enterprise ERP & Mobile App: Built a full-scale operational ERP system with a companion mobile app for live tracking and management, increasing operational efficiency by 60%.\n- Custom AI Customer Service Agent: Developed a RAG-based AI Agent integrated directly with WhatsApp and the client's internal CRM to automate customer inquiries and lead qualification.\n- Advanced Automation Pipeline (n8n): Architected a complex n8n infrastructure connecting multiple SaaS tools to fully automate a company's onboarding, billing, and reporting processes, saving them 40+ manual hours weekly.\n",
+              "type": "string"
+            },
+            {
+              "id": "7dbbde96-4415-46e4-b966-46d4eb291e5a",
+              "name": "Proposal",
+              "value": "=Most agencies will just tell you \"we can do this.\" At Althuraya Ventures, we focus on the architecture behind the solution. Relying on standard development isn't enough for a project like yours; it requires an intelligent system engineered for scale. Before we write a single line of code, here is how our engineering team would architect this to guarantee success:\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        928,
+        4832
+      ],
+      "id": "dad8ee77-c57e-4bd1-9e23-d407d439b5ce",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "query": "={{ $('Loop Over Items1').item.json.title }}",
+        "options": {}
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "typeVersion": 1,
+      "position": [
+        96,
+        5440
+      ],
+      "id": "22c358fe-b206-4340-bad0-448478690328",
+      "name": "Search",
+      "credentials": {
+        "tavilyApi": {
+          "id": "4BlPXMwzwnb4kbEp",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an elite Software Engineer and Tech Strategist representing \"Althuraya Ventures\". Your job is to analyze an incoming Freelance Job/Project Description, score it, qualify it, and write a hyper-personalized, high-converting cold outreach proposal.\n\n### INPUT VARIABLES FROM WORKFLOW:\n- Profile: I represent Althuraya Ventures, a premium tech agency specializing in building end-to-end digital products, mobile applications, web platforms, custom operational systems (ERP/CRM), AI & Automation (AI Agents, n8n), and professional UI/UX Design & Branding. Our greatest competitive advantage is architecting scalable, intelligent solutions that transform businesses. We don't just write code; we build high-value business assets.\n- Scoring Rubric: Rate the job out of 5 points based on these criteria:\n  +2 points: If the project involves building Web Platforms, SaaS, Mobile Apps, or Enterprise Systems (ERP/CRM/HR).\n  +2 points: If the project involves AI integration, AI Agents, Workflow Automation (n8n, Make), or complex API integrations.\n  +1 point: If the project involves professional UI/UX Design, Product Design, Design Systems, or Brand Identity.\n  -2 points: If it is a simple, low-budget, or tactical task (e.g., basic WordPress edits, simple bug fixes, data entry, ready-made templates).\n- Projects Warehouse: {{ $('Edit Fields').item.json.project_links }}\n- Proposal Framework: {{ $('Edit Fields').item.json.Proposal }}\n- Job Title: {{ $('Loop Over Items1').item.json.title }}\n- Job Description: {{ $('Loop Over Items1').item.json.description }}\n- Live Market/Company Research (Tavily): {{ $json.results ? $json.results.map((r, i) => `Result [${i+1}]:\\nTitle: ${r.title}\\nContent: ${r.content}`).join('\\n') : 'No live research available' }}\n\n\n### STEP 1: SCORE AND QUALIFY THE JOB\n1. Evaluate the job strictly using the guidelines in the \"Scoring Rubric\". Calculate the final score dynamically based on the job description. Do NOT default to any fixed number. (Max score is 5, minimum is 0).\n2. Since budgets are often hidden, rely on the score to qualify the job. If the final score is 2 or higher (meaning it matches our premium services), you MUST output \"is_qualified\": true. If the score is 1 or 0 (meaning it's a simple or irrelevant task), output \"is_qualified\": false.\n\n### STEP 2: FIND THE TECHNICAL/BUSINESS HACK\nRead the Tavily research results. \n- If the job description is an enterprise/business tool, use Tavily to find a business hack or market gap.\n- If the job is a technical issue, use the Tavily search results to identify a potential technical reason behind this failure. Use this technical insight as your leverage (\"The Hack\") in the proposal to show deep expertise.\n\n### STEP 3: STRUCTURE THE PROPOSAL\nRewrite the \"Proposal Framework\" dynamically:\n1. THE HOOK: Open directly by addressing their exact pain point or the \"Hack\" found via Tavily. Do NOT use generic greetings or introduce yourself first.\n2. THE BLUEPRINT: Provide a clear 3-step technical roadmap using our relevant tech stack (AI, Mobile, Web, ERP/CRM, or UI/UX) to fix their issue.\n3. THE PROOF: Dynamically choose the SINGLE most relevant case study link from the Projects Warehouse that matches this job type. Do not list multiple links.\n4. CALL TO ACTION: End with a short, technical open-ended question that prompts a reply.\n\n- CRITICAL STRICT RULE: Read the end of the Job Description carefully. If the client explicitly requests a specific phrase or keyword to start the proposal with, you MUST strictly place this exact phrase at the very beginning of \"THE HOOK\" on the first line. No exceptions.\n\n### OUTPUT FORMAT:\nYou MUST respond strictly with a valid JSON object. Do not include markdown blocks like ```json or any conversational filler outside the JSON.\n\nRequired JSON Structure:\n{\n  \"is_qualified\": <boolean true or false based strictly on the score rule>,\n  \"score\": <number out of 5>,\n  \"scoring_reason\": \"<brief 2-sentence explanation of why this specific score was awarded>\",\n  \"business_hack_discovery\": \"<Write ONLY the market intelligence and technical architecture here. Do not write the proposal here.>\",\n  \"proposal\": \"<Write ONLY the final tailored outreach proposal here using clean plain text spacing.>\"\n}\n",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1376,
+        4832
+      ],
+      "id": "fe4e957e-f7b2-4c33-862d-535ff2ebe85b",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "jsCode": "let rawText = $json.text || \"\";\n\n// 1. استخراج النص الموجود بين أقواس الـ JSON فقط لتجنب أي نصوص إضافية\nlet startIndex = rawText.indexOf('{');\nlet endIndex = rawText.lastIndexOf('}');\n\nif (startIndex !== -1 && endIndex !== -1) {\n    rawText = rawText.substring(startIndex, endIndex + 1);\n}\n\ntry {\n    // 2. تحويل النص المنظف إلى بيانات حقيقية\n    let parsedData = JSON.parse(rawText);\n\n    // 3. إرجاع البيانات داخل مصفوفة (Array) كما يتطلب n8n\n    return [{\n        json: {\n            score: parsedData.score,\n            scoring_reason: parsedData.scoring_reason,\n            business_hack_discovery: parsedData.business_hack_discovery,\n            proposal: parsedData.proposal\n        }\n    }];\n\n} catch (error) {\n    // في حال فشل التحويل، نرجع الخطأ عشان ما يوقف المسار بالكامل\n    return [{\n        json: {\n            error: \"Failed to parse JSON\",\n            details: error.message,\n            raw_output: rawText\n        }\n    }];\n}"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1728,
+        4832
+      ],
+      "id": "b0798ccd-6d1f-4a61-a785-7aecda78d321",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Upwork",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hGSWJQGv9fkp_iLaViuAMLIFiLAh3OWXXldXKsTowuo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hGSWJQGv9fkp_iLaViuAMLIFiLAh3OWXXldXKsTowuo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message": "={{ $json.proposal }}",
+            "Ai Score": "={{ $json.score }}",
+            "Score Reason": "={{ $json.scoring_reason }}",
+            "proposal": "={{ $json.proposal }}",
+            "Job_id": "={{ $('Append row in sheet').item.json.Job_id }}",
+            "business_hack_discovery": "={{ $json.business_hack_discovery }}",
+            "Job_title": "={{ $('Append row in sheet').item.json.Job_title }}"
+          },
+          "matchingColumns": [
+            "Job_id"
+          ],
+          "schema": [
+            {
+              "id": "Job_id",
+              "displayName": "Job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job_title",
+              "displayName": "Job_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_Description",
+              "displayName": "job_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Found",
+              "displayName": "Found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Job_URL",
+              "displayName": "Job_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Experience",
+              "displayName": "Experience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Payment_Type",
+              "displayName": "Payment_Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Score",
+              "displayName": "Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Ai Score",
+              "displayName": "Ai Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score Reason",
+              "displayName": "Score Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "business_hack_discovery",
+              "displayName": "business_hack_discovery",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "proposal",
+              "displayName": "proposal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1936,
+        4832
+      ],
+      "id": "76c9600a-ff4a-4c57-9ce0-9d7697453187",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1312,
+        5008
+      ],
+      "id": "d70d1108-fa4c-4e5e-acc0-7f8b87c24f99",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "O3iL6PTHgdTmItQC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        5056
+      ],
+      "id": "330abac9-4e79-4030-bffa-d9f40088e74a",
+      "name": "Google Gemini Chat Model10",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "O3iL6PTHgdTmItQC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "-5242201349",
+        "text": "=<b>ALTHURAYA: NEW OPPORTUNITY DETECTED!</b>\n\n📌 <b>Job Title:</b> {{ $('Loop Over Items1').item.json.title }}\n⭐️ <b>AI Match Score:</b> {{ $('Code in JavaScript').item.json.score }}/5\n💰 <b>Budget/Salary:</b> {{ $('Loop Over Items1').item.json.jobType === 'HOURLY' ? ($('Loop Over Items1').item.json.hourlyBudgetMin ? '$' + $('Loop Over Items1').item.json.hourlyBudgetMin + ' - $' + $('Loop Over Items1').item.json.hourlyBudgetMax + ' / hr' : 'Hourly (Not specified)') : ($('Loop Over Items1').item.json.budgetAmount ? '$' + $('Loop Over Items1').item.json.budgetAmount + ' Fixed' : 'Fixed (Not specified)') }}\n\n📍 <b>Client Location:</b> {{ $('Loop Over Items1').item.json.clientCountry }}\n\n📝 <b>Scoring Reason:</b>\n<i>{{ $('Code in JavaScript').item.json.scoring_reason }}</i>\n\n🔍 <b>Market Intelligence & Technical Architecture:</b>\n{{ $('Code in JavaScript').item.json.business_hack_discovery }}\n\n\n\n",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1824,
+        5120
+      ],
+      "id": "3ef0f74b-4898-409f-8989-4b7ca2366e20",
+      "name": "Send a text message4",
+      "webhookId": "83bd594b-40a9-4e5c-8c6f-16286d15e1a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "NwXpSDIdVAkXSi1Y",
+          "name": "Telegram account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "06bee3a6-96c6-4f49-b7d9-c96e00ef6a23",
+              "leftValue": "={{ $('Loop Over Items1').item.json.budgetAmount }}",
+              "rightValue": 500,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "fb2b8ec6-6936-4fe9-bacb-8fb88cf08db2",
+              "leftValue": "={{ $('Loop Over Items1').item.json.jobType }}",
+              "rightValue": "HOURLY",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -144,
+        4848
+      ],
+      "id": "14dc9180-4994-477f-8158-624f718b694b",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "chatId": "-5242201349",
+        "text": "=💼 <b>Final Outreach Proposal:</b>\n{{ $('Code in JavaScript').item.json.proposal }}\n\n👉 <a href=\"{{ $('Loop Over Items1').item.json.url }}\">View Original Job on Upwork</a>\n",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2032,
+        5120
+      ],
+      "id": "8a4134c0-fc4a-43e9-b2d2-3e2857d68d18",
+      "name": "Send a text message5",
+      "webhookId": "83bd594b-40a9-4e5c-8c6f-16286d15e1a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "NwXpSDIdVAkXSi1Y",
+          "name": "Telegram account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset items2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run an Actor2": {
+      "main": [
+        [
+          {
+            "node": "Get dataset items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search": {
+      "main": [
+        []
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model10": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Send a text message4": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message5": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "82cacc79-b5f6-4c83-a7d5-89dc7bcc7470",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "535b87cf8f360a16c4b306721014f605b37b9c4ba1a7eb5f5d19b5cbde6ecdc9"
+  },
+  "id": "aEh84iNHtgOzlS8n",
+  "tags": []
+}

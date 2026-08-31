@@ -1,0 +1,162 @@
+{
+  "name": "Fully Autonomous Tech Lead Gen (Software Engineering)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days"
+            }
+          ]
+        }
+      },
+      "id": "trigger-schedule",
+      "name": "Schedule (Daily at 9 AM)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Test Workflow (Manual)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 450]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/compass~google-maps-scraper/runs?token=YOUR_APIFY_API_KEY",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "searchStringsArray",
+              "value": "=[ \"شركات تقنية في الرياض\", \"software development companies in Saudi Arabia\" ]"
+            },
+            {
+              "name": "maxCrawledPlacesPerSearch",
+              "value": "5"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "apify-maps",
+      "name": "1. Find Tech Companies (Google Maps)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vdrmota~contact-info-scraper/runs?token=YOUR_APIFY_API_KEY",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "startUrls",
+              "value": "=[{ \"url\": \"{{ $json.website }}\" }]"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "apify-emails",
+      "name": "2. Scrape Emails from Websites",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [650, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "messages": {
+          "messageValues": [
+            {
+              "content": "=أنت مهندسة برمجيات (Software Engineer) محترفة. اكتبي رسالة بريد إلكتروني قصيرة ورسمية باللغة العربية إلى شركة {{ $json.companyName }}. اذكري فيها أنك معجبة بعملهم في المجال التقني، واعرضي مهاراتك في هندسة البرمجيات وتطوير الأنظمة، واطرحي فكرة التعاون أو الانضمام لفريقهم. اجعلي الرسالة مقنعة واحترافية."
+            }
+          ]
+        }
+      },
+      "id": "openai-draft",
+      "name": "3. AI Drafts Email",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [850, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "=test@example.com",
+        "subject": "=اقتراح تعاون في مجال هندسة البرمجيات لشركة {{ $json.companyName }}",
+        "message": "={{ $json.message.content }}",
+        "options": {}
+      },
+      "id": "gmail-send",
+      "name": "4. Send via Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [1050, 300]
+    }
+  ],
+  "connections": {
+    "Schedule (Daily at 9 AM)": {
+      "main": [
+        [
+          {
+            "node": "1. Find Tech Companies (Google Maps)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Test Workflow (Manual)": {
+      "main": [
+        [
+          {
+            "node": "1. Find Tech Companies (Google Maps)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Find Tech Companies (Google Maps)": {
+      "main": [
+        [
+          {
+            "node": "2. Scrape Emails from Websites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Scrape Emails from Websites": {
+      "main": [
+        [
+          {
+            "node": "3. AI Drafts Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. AI Drafts Email": {
+      "main": [
+        [
+          {
+            "node": "4. Send via Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

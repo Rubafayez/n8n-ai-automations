@@ -1,0 +1,148 @@
+{
+  "name": "Autonomous Lead Gen (Apify + AI)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "14f2eec2-42b4-4b53-8419-db2f1118fb48",
+      "name": "When clicking \"Execute Workflow\"",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        380,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "targetWebsite",
+              "value": "https://example.com"
+            },
+            {
+              "name": "companyName",
+              "value": "Example Company"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4b3d7d7f-712e-4cb8-8c1d-1b15102a9010",
+      "name": "Set Target Company",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [
+        600,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vdrmota~contact-info-scraper/runs?token=YOUR_APIFY_API_KEY",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "startUrls",
+              "value": "=[{ \"url\": \"{{ $json.targetWebsite }}\" }]"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a92e104e-e110-449e-b8cd-8a62f8319f6a",
+      "name": "Scrape Website Emails (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        820,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4",
+        "messages": {
+          "messageValues": [
+            {
+              "content": "=أنت خبير مبيعات وممثل علاقات عامة. اكتب رسالة بريد إلكتروني رسمية ومختصرة باللغة العربية إلى شركة {{ $('Set Target Company').item.json.companyName }}. اشرح فيها كيف يمكن لخدماتنا في أتمتة الأعمال والذكاء الاصطناعي مساعدتهم في النمو. موقعهم الإلكتروني هو: {{ $('Set Target Company').item.json.targetWebsite }}. اجعل الرسالة مقنعة واحترافية."
+            }
+          ]
+        }
+      },
+      "id": "18c1ec75-29b1-4f16-9dc5-0816df98dc08",
+      "name": "OpenAI (Draft Email)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "=test@example.com",
+        "subject": "=اقتراح تعاون: أتمتة الأعمال لشركة {{ $('Set Target Company').item.json.companyName }}",
+        "message": "={{ $json.message.content }}",
+        "appendAttribution": false,
+        "options": {}
+      },
+      "id": "5285885c-16a8-4bb9-92c2-8419da6d790f",
+      "name": "Send via Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2,
+      "position": [
+        1260,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking \"Execute Workflow\"": {
+      "main": [
+        [
+          {
+            "node": "Set Target Company",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Target Company": {
+      "main": [
+        [
+          {
+            "node": "Scrape Website Emails (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scrape Website Emails (Apify)": {
+      "main": [
+        [
+          {
+            "node": "OpenAI (Draft Email)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI (Draft Email)": {
+      "main": [
+        [
+          {
+            "node": "Send via Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

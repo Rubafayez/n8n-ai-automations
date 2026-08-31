@@ -1,0 +1,165 @@
+{
+  "name": "Custom Hunter Lead Gen to Google Sheets",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "89b9101f-0b44-4860-93a8-65481ea5a7ad",
+      "name": "When clicking \"Execute Workflow\"",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "domainSearch",
+        "domain": "={{ $json.Domain }}",
+        "additionalFields": {}
+      },
+      "id": "e4589d81-8b2b-4770-b747-92796e6d1e3d",
+      "name": "Hunter",
+      "type": "n8n-nodes-base.hunter",
+      "typeVersion": 1,
+      "position": [
+        660,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "options": {}
+      },
+      "id": "3dc2cc68-d055-40ea-9eb9-2a9c3b88b0a9",
+      "name": "Read Domains Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "emails",
+        "options": {}
+      },
+      "id": "673f5509-3ab9-42b3-a1cd-7a31b4ce633a",
+      "name": "Split Out Emails",
+      "type": "n8n-nodes-base.itemLists",
+      "typeVersion": 3,
+      "position": [
+        880,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.value }}",
+            "First Name": "={{ $json.first_name }}",
+            "Last Name": "={{ $json.last_name }}",
+            "Position": "={{ $json.position }}",
+            "Department": "={{ $json.department }}",
+            "Company Domain": "={{ $('Hunter').item.json.domain }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "2bc8e9af-0f72-4687-b956-613d526019a1",
+      "name": "Save to Leads Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "color": 6,
+        "width": 1040,
+        "height": 420,
+        "content": "## كيف تستخدمين هذا الـ Workflow؟ 🎯\n\n1. **(Read Domains Sheet)**: ضيفي رابط الـ Google Sheet اللي فيه عمود اسمه `Domain` (مثلاً: althurayaventures.com) واختاري الشيت من إعدادات العقدة.\n2. **(Hunter)**: روحي لموقع Hunter.io وسجلي حساب مجاني، بعدين خذي مفتاح الـ API وحطيه في إعدادات العقدة من تبويب Credentials.\n3. **(Save to Leads Sheet)**: اختاري أو أنشئي شيت جديد عشان يحفظ فيه بيانات الـ Leads (الإيميلات والأسماء اللي بيكتشفها)."
+      },
+      "id": "a93bf409-bc8d-4f23-8c4d-dcde0c309995",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking \"Execute Workflow\"": {
+      "main": [
+        [
+          {
+            "node": "Read Domains Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Domains Sheet": {
+      "main": [
+        [
+          {
+            "node": "Hunter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hunter": {
+      "main": [
+        [
+          {
+            "node": "Split Out Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out Emails": {
+      "main": [
+        [
+          {
+            "node": "Save to Leads Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

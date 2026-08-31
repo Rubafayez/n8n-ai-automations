@@ -1,0 +1,247 @@
+{
+  "name": "Althuraya LinkedIn AI Hunter (v2.0)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e6bd0da4-1b70-4f9e-a89e-2236894c2d4d",
+      "name": "When clicking \"Execute Workflow\"",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        220,
+        340
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "766a5035-7798-444f-8f83-eef260656a42",
+      "name": "Schedule Trigger (8 AM)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        220,
+        540
+      ]
+    },
+    {
+      "parameters": {
+        "values": {
+          "string": [
+            {
+              "name": "search_query",
+              "value": "site:linkedin.com/in (\"Marketing Director\" OR \"CEO\" OR \"Founder\") \"Riyadh\""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "db8eecf0-9ef9-40b9-af5c-09deab339d29",
+      "name": "Target Audience Setup",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "query": "={{ $json.search_query }}",
+        "searchDepth": "advanced",
+        "maxResults": 5
+      },
+      "id": "tavily-search-node",
+      "name": "Tavily Search API",
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "typeVersion": 1,
+      "position": [
+        680,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "results",
+        "options": {}
+      },
+      "id": "84724483-e18e-4a6c-bc19-5d6dd8b0c8db",
+      "name": "Extract Leads Array",
+      "type": "n8n-nodes-base.itemLists",
+      "typeVersion": 3,
+      "position": [
+        900,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "model": "gemini-1.5-flash",
+        "prompt": "={{ 'You are an elite Tech Sales Strategist representing Althuraya Ventures (a premium tech agency in Saudi Arabia specializing in Digital Products, Mobile Apps, ERP/CRM systems, and AI Automation). Your job is to analyze a potential lead\\'s LinkedIn snippet, score their potential need for tech services, and write a hyper-personalized LinkedIn Direct Message (in Arabic).\\n\\nLead Info:\\nName/Title: ' + $json.title + '\\nSnippet: ' + $json.content + '\\n\\nInstructions:\\n1. Score the lead (1-10) based on how likely their role/industry needs tech services.\\n2. Write a professional, friendly LinkedIn connection message (under 60 words) in Arabic.\\n3. The message MUST start with a personalized hook based on their snippet.\\n4. Pitch a quick tech solution (like automating their work or building a digital product).\\n\\nRespond strictly in JSON format:\\n{\\n  \"score\": 8,\\n  \"message\": \"مرحباً [الاسم]، لفت انتباهي عملك في [المجال]...\"\\n}' }}",
+        "options": {
+          "responseFormat": "json"
+        }
+      },
+      "id": "gemini-ai-node",
+      "name": "Google Gemini (AI Outreach)",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [
+        1120,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name & Title": "={{ $('Extract Leads Array').item.json.title }}",
+            "LinkedIn URL": "={{ $('Extract Leads Array').item.json.url }}",
+            "AI Score": "={{ $json.score }}",
+            "AI Message": "={{ $json.message }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "8f399f57-195c-42ce-a7bc-20aeb95316db",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1340,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "-5242201349",
+        "text": "=🎯 <b>عميل محتمل جديد! (تقييم الذكاء الاصطناعي: {{ $json.score }}/10)</b>\n\n👤 <b>الاسم:</b> {{ $('Extract Leads Array').item.json.title.split('-')[0] }}\n🔗 <b>الرابط:</b> {{ $('Extract Leads Array').item.json.url }}\n\n✉️ <b>رسالة جاهزة للإرسال (انسخ والصق):</b>\n<code>{{ $json.message }}</code>",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "a4d0473a-4a87-4d7a-8fbb-5c7476b7ff01",
+      "name": "Telegram Notification",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1560,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "color": 6,
+        "width": 640,
+        "height": 260,
+        "content": "### 🌟 مبروك! هذا نظام المبيعات الذكي (v2.0):\n1. تأكدي من ربط عقدة (Google Gemini) بمفتاح جوجل الخاص بك.\n2. اربطي باقي العقد (Tavily, Google Sheets, Telegram) بنفس حساباتك السابقة.\n3. أضفت أعمدة جديدة في الشيت (AI Score) و (AI Message)، تأكدي من إضافتها كعناوين في الشيت حقك عشان تتخزن بشكل صحيح."
+      },
+      "id": "c16ff5bc-15a0-48e0-a7d1-e6df41c2c2f7",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        460,
+        140
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking \"Execute Workflow\"": {
+      "main": [
+        [
+          {
+            "node": "Target Audience Setup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger (8 AM)": {
+      "main": [
+        [
+          {
+            "node": "Target Audience Setup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Target Audience Setup": {
+      "main": [
+        [
+          {
+            "node": "Tavily Search API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tavily Search API": {
+      "main": [
+        [
+          {
+            "node": "Extract Leads Array",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Leads Array": {
+      "main": [
+        [
+          {
+            "node": "Google Gemini (AI Outreach)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini (AI Outreach)": {
+      "main": [
+        [
+          {
+            "node": "Save to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Telegram Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

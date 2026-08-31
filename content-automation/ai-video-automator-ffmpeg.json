@@ -1,0 +1,543 @@
+{
+  "name": "AI Video Automator (FFmpeg)",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/audio/transcriptions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_OPENAI_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "model",
+              "value": "gpt-4o-transcribe"
+            },
+            {
+              "name": "response_format",
+              "value": "json"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "data"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "31aa7521-a482-4983-9c6c-8450e72dcfd0",
+      "name": "OpenAI Transcribe Video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.minimax.io/v1/t2a_v2",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"speech-02-turbo\",\n  \"text\": {{ JSON.stringify($json.arabic_script) }},\n  \"voice_setting\": {\n    \"voice_id\": \"moss_audio_e70c431e-8a5e-11f1-98b8-769879a3953f\"\n  },\n  \"language_boost\": \"Arabic\",\n  \"audio_setting\": {\n    \"format\": \"mp3\",\n    \"sample_rate\": 32000,\n    \"bitrate\": 128000,\n    \"channel\": 1\n  }\n}\n",
+        "options": {}
+      },
+      "id": "ce1ebf8a-cf48-4ac5-85dc-25a35b1a4ede",
+      "name": "MiniMax",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1040,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "7add7fc1-a6c7-40bc-a7c7-2a54c8ce2a76",
+      "name": "Telegram Trigger1",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        650
+      ],
+      "webhookId": "062bc5bd-8776-4a41-93b2-8119742cb5c9",
+      "credentials": {
+        "telegramApi": {
+          "id": "Zs8fjrEBt8VWEvwG",
+          "name": "Telegram account (Ai video)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c8d2b8f3-3f11-4c27-83c6-6fd28c89c4cc",
+              "name": "video_url",
+              "value": "={{$json[\"message\"][\"text\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "c59e8af1-95f6-4069-90e4-2155470b7936",
+              "name": "chat_id",
+              "value": "={{$json[\"message\"][\"chat\"][\"id\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "e5e36062-73e4-4d2a-9ddb-2ef7e0c85bd9",
+              "name": "user_text",
+              "value": "={{$json[\"message\"][\"text\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c6e8345d-6918-4ec9-95c0-5eed7ba29ed2",
+      "name": "Extract Input1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -360,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b5ddf1bd-b52d-4745-a199-61e0467ef13c",
+              "leftValue": "={{$json[\"video_url\"]}}",
+              "rightValue": "https",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1e7a7d2a-a11b-4f21-88d3-b8af8740517b",
+      "name": "If Valid URL1",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -160,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "أرسل رابط فيديو صحيح يبدأ بـ http أو https",
+        "additionalFields": {}
+      },
+      "id": "345d8d99-8648-43d8-b781-195a1690bb59",
+      "name": "Telegram Invalid URL1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        40,
+        850
+      ],
+      "webhookId": "6f082a48-3648-4214-9361-0749cfc0ec13",
+      "credentials": {
+        "telegramApi": {
+          "id": "Zs8fjrEBt8VWEvwG",
+          "name": "Telegram account (Ai video)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{$json[\"video_url\"]}}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "id": "d795d166-6346-4ef8-b138-43c246302572",
+      "name": "Download Video Binary1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        40,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_OPENAI_API_KEY"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"gpt-4o-mini\",\n  \"temperature\": 0.7,\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"أنت محرر محتوى. أعد كتابة النص العربي باللهجة السعودية بنفس مشاعر وأسلوب المتحدث الأصلي، ومناسب للتعليق الصوتي. يجب أن تحافظ على نفس طول النص الأصلي تقريباً ليتطابق مع مدة الفيديو. تعليمات هامة جداً للنطق: 1. استخدم التشكيل (الحركات) بشكل دقيق على الكلمات لكي يعرف الذكاء الاصطناعي طريقة النطق الصحيحة. 2. اكتب الأرقام ككلمات (مثال: خمسة بدلاً من 5). 3. اكتب الكلمات الإنجليزية والتقنية بحروف عربية (مثال: يونيتي). 4. لا تقم أبداً بإضافة مؤثرات صوتية أو كلمات تصف الخلفية مثل [موسيقى] أو (صوت موسيقى)، فقط اكتب الكلام الذي سينطقه المعلق. حافظ على المعنى وخل النص جاهز مباشرة للتسجيل بدون مقدمات.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"هذا نص الفيديو الأصلي:\\n\\n{{ $json.text }}\"\n    }\n  ]\n}",
+        "options": {}
+      },
+      "id": "5da9c615-1fc2-4217-816e-1f4cbe3c4941",
+      "name": "Saudi Arabic Rewrite1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        640,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "78c0433d-74dd-47a1-bfe6-02ff4beddaa7",
+              "name": "arabic_script",
+              "value": "={{$json[\"choices\"][0][\"message\"][\"content\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "29cdb294-5381-4184-8009-c1069b134566",
+      "name": "Set Arabic Script1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        840,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendVideo",
+        "chatId": "={{$node[\"Extract Input1\"].json[\"chat_id\"]}}",
+        "binaryData": true,
+        "additionalFields": {}
+      },
+      "id": "9f72f4a0-bf07-4610-969a-3c47db3faf09",
+      "name": "Telegram Send Final Video1",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2040,
+        650
+      ],
+      "webhookId": "ab5d1b26-bdf3-4ddf-9ae3-dabf336c8984",
+      "credentials": {
+        "telegramApi": {
+          "id": "Zs8fjrEBt8VWEvwG",
+          "name": "Telegram account (Ai video)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "for (const item of $input.all()) {\n  const hexString = item.json.data.audio;\n  const buffer = Buffer.from(hexString, 'hex');\n  item.binary = {\n    data: await this.helpers.prepareBinaryData(buffer, 'audio.mp3', 'audio/mpeg')\n  };\n}\nreturn $input.all();\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1240,
+        650
+      ],
+      "id": "a4f9b226-1f27-48b6-afea-24f15e4ff774",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "fileName": "=/tmp/video_{{$execution.id}}.mp4",
+        "dataPropertyName": "data"
+      },
+      "name": "Write Video File",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        240,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "fileName": "=/tmp/audio_{{$execution.id}}.mp3",
+        "dataPropertyName": "data"
+      },
+      "name": "Write Audio File",
+      "type": "n8n-nodes-base.writeBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "command": "=ffmpeg -y -i /tmp/video_{{$execution.id}}.mp4 -i /tmp/audio_{{$execution.id}}.mp3 -c:v copy -map 0:v:0 -map 1:a:0 /tmp/final_{{$execution.id}}.mp4"
+      },
+      "name": "FFmpeg Merge",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1640,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "filePath": "=/tmp/final_{{$execution.id}}.mp4",
+        "dataPropertyName": "data"
+      },
+      "name": "Read Final Video",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [
+        1840,
+        650
+      ]
+    },
+    {
+      "parameters": {
+        "command": "=rm -f /tmp/video_{{$execution.id}}.mp4 /tmp/audio_{{$execution.id}}.mp3 /tmp/final_{{$execution.id}}.mp4"
+      },
+      "name": "Clean Up Temp Files",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        2240,
+        650
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger1": {
+      "main": [
+        [
+          {
+            "node": "Extract Input1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Input1": {
+      "main": [
+        [
+          {
+            "node": "If Valid URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Valid URL1": {
+      "main": [
+        [
+          {
+            "node": "Download Video Binary1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram Invalid URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Video Binary1": {
+      "main": [
+        [
+          {
+            "node": "Write Video File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Video File": {
+      "main": [
+        [
+          {
+            "node": "OpenAI Transcribe Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Transcribe Video": {
+      "main": [
+        [
+          {
+            "node": "Saudi Arabic Rewrite1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Saudi Arabic Rewrite1": {
+      "main": [
+        [
+          {
+            "node": "Set Arabic Script1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Arabic Script1": {
+      "main": [
+        [
+          {
+            "node": "MiniMax",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MiniMax": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Write Audio File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Audio File": {
+      "main": [
+        [
+          {
+            "node": "FFmpeg Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FFmpeg Merge": {
+      "main": [
+        [
+          {
+            "node": "Read Final Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Final Video": {
+      "main": [
+        [
+          {
+            "node": "Telegram Send Final Video1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Send Final Video1": {
+      "main": [
+        [
+          {
+            "node": "Clean Up Temp Files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "7b71568f-d317-4a61-8948-b7f5a7b6147c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7f5c99463d95b1167d160e6d30e2b28dde713b94edc7e970ee4a869427f9172c"
+  },
+  "nodeGroups": [],
+  "id": "st3YtKXXHJ0s05jL",
+  "tags": []
+}

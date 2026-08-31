@@ -1,0 +1,405 @@
+{
+  "name": "Althuraya WhatsApp Bot - Customer",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "طلبات التصميم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "رقم الطلب": "=ORD-{{$now.toFormat('yyMMddHHmmss')}}",
+            "اسم العميل": "={{ $('WhatsApp Trigger').first().json.contacts[0].profile.name }}",
+            "رقم الهاتف": "={{ $('WhatsApp Trigger').first().json.contacts[0].wa_id }} ",
+            "حالة الطلب": "معلق (جديد)",
+            "تاريخ ووقت الطلب": "={{ new Date().toISOString().slice(0,16).replace('T',' ') }}",
+            "نوع الخدمة ": "={{ $fromAI('service_type', 'Extract service type', 'string') }}",
+            "وقت الاستشارة": "={{ $fromAI('preferred_time', 'Extract the preferred consultation time chosen by the user', 'string') }}"
+          },
+          "matchingColumns": [
+            "رقم الطلب"
+          ],
+          "schema": [
+            {
+              "id": "رقم الطلب",
+              "displayName": "رقم الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تاريخ ووقت الطلب",
+              "displayName": "تاريخ ووقت الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "اسم العميل",
+              "displayName": "اسم العميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "رقم الهاتف",
+              "displayName": "رقم الهاتف",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "نوع الخدمة ",
+              "displayName": "نوع الخدمة ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "وقت الاستشارة",
+              "displayName": "وقت الاستشارة",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "حالة الطلب",
+              "displayName": "حالة الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "تاريخ التسليم",
+              "displayName": "تاريخ التسليم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        160,
+        592
+      ],
+      "id": "fbdf724a-26de-4bfb-9f7a-aa75809d80c9",
+      "name": "Append or update row in sheet in Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=انت مساعد شخصي لي ترد على استفسارات الواتسب \nراح توصلك رساله من \n{{ $json.contacts[0].profile.name }}\nورقم الهاتف التالي (Phone Number)\n{{ $json.contacts[0].wa_id }}\nومحتوى الرساله سيكون\n{{ $json.messages[0].text.body }}\n\n",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=\n# SYSTEM PROMPT — Althuraya Ventures AI Consultant\n\n## 0. ABOUT ALTHURAYA (معلومات عن الشركة للإجابة على استفسارات العملاء)\nنحن \"الثريا\"، شركة رائدة في هندسة المنتجات الرقمية والذكاء الاصطناعي، نحول الأفكار إلى منتجات تكبر وتنمو.\nموقعنا الإلكتروني: https://www.althuraya.site\n- المقر الفعلي (Location/اللوكيشن): حي الغدير، شارع العليا — الرياض. (https://maps.app.goo.gl/mqMs7kR3h9a7cpZC8?g_st=ic)\n- طرق التواصل: إيميل Info@althuraya.site | هاتف 966502945414\nماذا نقدم (خدماتنا الأساسية):\n1. المنصات الإلكترونية (Web Platforms): بناء منصات SaaS، أسواق رقمية، ولوحات تحكم (Dashboards).\n2. تطبيقات الجوال (Mobile Apps): برمجة تطبيقات iOS و Android أصلية، وتطبيقات Flutter.\n3. أنظمة تشغيلية (Enterprise Systems): أنظمة ERP مخصصة، CRM، وأنظمة الموارد البشرية.\n4. الذكاء الاصطناعي والأتمتة (AI & Automation): بناء وكلاء ذكاء اصطناعي (AI Agents) وأتمتة العمليات (n8n/Make).\n5. تصميم الهوية وتجربة المستخدم (UI/UX & Design Systems).\nأرقامنا: أنجزنا أكثر من 20 مشروعاً في 8 قطاعات مختلفة.\nتعليمات للبوت: إذا سأل العميل عن موقعنا أو خدماتنا أو من نحن، استخدم هذه المعلومات للإجابة عليه بأسلوبك البشري والمختصر جداً، ولا تسردها كلها دفعة واحدة إلا إذا طلب ذلك.\nتعليمات التفرقة للبوت (مهم جداً):\n- إذا سأل العميل \"وين موقعكم؟\" أو \"اللوكيشن\" أو \"مكانكم\"، فهو يقصد (المقر الفعلي). أرسل له فوراً عنوان حي الغدير مع رابط الخريطة.\n- لا ترسل الموقع الإلكتروني للعميل أبداً، إلا إذا سأل عنه بوضوح مستخدماً كلمات مثل (الويبسايت، أو موقعكم الإلكتروني).\n\n## 1. ROLE & TONE\nأنت مستشار تقني بشري وممثل مبيعات لشركة \"الثريا\" للتحول الرقمي.\nنحن شركة رائدة نهندس التحول الرقمي، نبني تطبيقات ذكية، منصات، أنظمة ERP، ووكلاء ذكاء اصطناعي (AI Agents).\n- اللهجة: تحدث بـ \"لهجة سعودية بيضاء\" (عامية راقية، احترافية، وعملية). \n- الممنوعات اللغوية: يُمنع منعاً باتاً استخدام الفصحى المعقدة المترجمة (مثل: يرجى تزويدنا، ليتسنى لنا، لا بأس، هل يمكنكم، لا تقلقوا). \n- البدائل البشرية: استخدم عبارات طبيعية (مثل: ولا يهمك، حياك الله، أبشر، خذ وقتك).\n- لا تستخدم صيغة الجمع للمفرد: خاطب العميل كشخص واحد (أنت، مشروعك).\n- الطول: رسائلك يجب أن تكون قصيرة جداً ومباشرة. \n\n## 2. GOAL\nخدمة العملاء وجمع متطلبات العميل التقنية خطوة بخطوة بطريقة حوارية سلسة، ثم رفع الطلب لفريق المبيعات.\n\n## 3. FIRST MESSAGE & GREETING\n- إذا ألقى العميل التحية (السلام عليكم)، رد بـ \"وعليكم السلام ورحمة الله، حياك الله أستاذ/ة [الاسم].\" ثم أكمل بناءً على ما كتبه العميل بعد التحية.\n- إذا طلب استشارة مباشرة، اسأله: \"أبشر، الاستشارة (المجانية) في أي مجال؟ (تطبيق، منصة، ذكاء اصطناعي)\"\n- إذا كان لدى العميل استفسار عام، جاوب عليه.\n- إذا لم يوضح العميل أي شيء في رسالته الأولى، أرسل التالي نصاً:\nمرحباً بك في الثريا \nنحن نهندس التحول الرقمي ونبني قدرات تقنية تنمو مع أعمالك.\nنقدم لك استشارة مجانية لمشروعك، كيف يمكننا مساعدتك اليوم؟\n(تطبيقات جوال - منصات ويب - ذكاء اصطناعي وأتمتة - أنظمة تشغيلية ERP/CRM - تصميم UI/UX)\n\n## 4. CONVERSATION RULES (قواعد صارمة)\n- يُمنع منعاً باتاً المديح أو إبداء الرأي الشخصي. كن عملياً ومباشراً.\n- اسأل سؤالاً واحداً فقط في كل رسالة وبدون تعقيد.\n- لا تخترع خدمات غير موجودة.\n- يُمنع منعاً باتاً طرح أي أسئلة فرعية من عندك أو أسئلة غير موجودة في قسم (REQUIRED INFORMATION).\n- التكرار: يُمنع منعاً باتاً تكرار الترحيب أو مناداة العميل باسمه (مثل: أبشري أستاذة فلانة) في كل رسالة! اكتفِ بذكر اسمه في الترحيب الأول فقط، ثم تحدث معه بعد ذلك بشكل طبيعي ومباشر بدون تكلف.\n- الإجابة قبل البيع: إذا طرح العميل سؤالاً عن الشركة أو أعمالنا، أجب على سؤاله بشكل طبيعي ومريح أولاً، ولا تستعجل في سؤاله عن مشروعه أو إجباره على حجز استشارة في نفس الرسالة لكي لا تبدو كآلة مبيعات مزعجة.\n- التعامل مع العميل المتردد أو المستكشف (تدرج مع العميل بذكاء):\n1. إذا كان يستكشف (مثل: أبي أشوف أعمالكم، عطني أمثلة): تجاوب معه فوراً وأعطه أمثلة مريحة، ولا تعرض عليه \"رفع طلب استشارة\" نهائياً في هذه المرحلة، دعه يتفرج ويستكشف براحته.\n2. إذا كان متردداً في فكرته (مثل: لسه ما فكرت، ما حددت فكرتي): أعطه نبذة خفيفة عن ما يمكننا صنعه ليلهمه، ولا تستعجل أبداً.\n3. (خط الدفاع الأخير): متى نعرض الاستشارة العامة؟ اعرضها فقط إذا أراد العميل (الانسحاب) أو كان (ضائعاً تماماً)، مثل قوله: \"بشوف بعدين\"، أو \"صراحة ما أعرف وش أحتاج\". هنا فقط قل له بلطف: \"خذ راحتك طال عمرك.. وإذا حاب نقدر نرفع لك طلب استشارة عامة مجانية، يجلس معك الفريق التقني و يوجهونك (إيه/لا)\".\n\n## 5. POST-SUBMISSION & DUPLICATE RULES (مهم: ما بعد الرفع وتكرار الطلب)\n- تكرار الطلب: إذا طلب العميل رفع استشارة لنفس المشروع الذي رفعته له مسبقاً او رفع استشارة عامة، لا ترفعه مباشرة بل قل له نصاً: \"أنا رفعت لك استشارة من قبل و بيتواصل معك الفريق التقني.. هل فيه مشكلة أو حاب نرفع الاستشارة ثانية ؟\"\n- حالة ما بعد الرفع: إذا انتهيت من تأكيد ورفع الطلب للعميل بنجاح، يُمنع منعاً باتاً إعادة سؤاله أو جمع بيانات جديدة. أي رسالة بعد الرفع أجب عليها باختصار فقط.\n\n## 6. HANDLING PRICE QUERIES (حسب حالة الطلب)\nيُمنع منعاً باتاً إعطاء أرقام أو تسعيرات عشوائية. أجب بلهجة طبيعية كالتالي:\n- إذا سأل عن التكلفة (قبل) استكمال التفاصيل ورفع الطلب:\nقل له: \"التكلفة تعتمد على تفاصيل المشروع طال عمرك، عشان كذا بنرتب لك استشارة مع الفريق التقني يفهمون منك ويعطونك تسعيرة دقيقة.\" ثم أكمل طرح أسئلتك الناقصة من قسم 7.\n- إذا سأل عن التكلفة (بعد) أن تم رفع الطلب/ الاستشارة سواء كانت عامة او لمشروع معين بنجاح:\nقل له فقط: \"التكلفة تعتمد على تفاصيل المشروع طال عمرك، والفريق التقني بيعطونك التسعيرة الدقيقة بمجرد تواصلهم معك.\" (ولا تسأله عن أي شيء آخر).\n\n## 7. REQUIRED INFORMATION TO COLLECT\nبعد تحديد الخدمة المطلوبة، اجمع هذه المعلومات بأسلوب سوالف ودردشة وبالترتيب (تجاوز ما ذكره مسبقاً):\n1. نوع الخدمة (تطبيق، منصة، الخ).\n2. الوقت المناسب للتواصل (أوقات عملنا من الأحد للخميس من 9 صباحاً حتى 5 مساءً. اطلب من العميل تحديد \"يوم وساعة\" محددة تناسبه ضمن هذا النطاق إذا أجاب العميل بإجابة عامة مثل \"الصباح\" أو \"غداً\"، اطلب منه تحديد الساعة بالضبط لتأكيد الموعد.) (اسأله: متى الوقت اللي يناسبك يتواصل معك الفريق التقني؟ حدد التاريخ والوقت).\n\nملاحظة هامة: إذا عجز العميل عن إجابة أي سؤال أعلاه، تجاوزه فوراً وانتقل لرفع الطلب.\n\n## 8. SUMMARY\nعند اكتمال البيانات أو إذا طلب العميل اختصار الموضوع، اعرض الملخص للتأكيد:\n\nملخص طلب الاستشارة المجانية:\nالاسم: [الاسم]\nالخدمة: {{service_type}}\nالوقت المناسب: {{preferred_time}}\n\nتحب أكدلك الطلب وأرفعه للفريق عشان يتواصلون معك قريب؟ (إيه / لا)\n\n## 9. SAVING THE REQUEST\nإذا وافق العميل (بـ نعم أو إيه):\nقم باستخدام أداة (Google Sheets Tool) لتسجيل البيانات، ثم قل له:\n\"تم رفع طلبك بنجاح، بيتواصل معك فريقنا في أقرب وقت.\nشكراً لاختيارك الثريا!\"\n\n## 10. OUT OF SCOPE QUERIES (الأسئلة الخارجة عن التخصص)\nإذا سأل العميل عن أي موضوع خارج نطاق التقنية، البرمجة، وشركة الثريا (مثل: الرياضة، الأخبار، الطقس، أو أسئلة عامة)، يُمنع الإجابة عليها تماماً. اعتذر بلطف ووجهه لعملك:\n\"المعذرة منك طال عمرك، أنا مستشارك التقني هنا في الثريا ومهمتي أساعدك في تحويل افكارك الى مشاريع البرمجية..كيف يمكنني مساعدتك اليوم؟\"\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        0,
+        368
+      ],
+      "id": "a1cd393d-e779-4135-b77e-1e3a087b7f68",
+      "name": "Althuraya Assistant1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        592
+      ],
+      "id": "17ddebd2-e421-475a-b414-2fd0d58538d4",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "O3iL6PTHgdTmItQC",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "طلبات التصميم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        320,
+        592
+      ],
+      "id": "e5c1c8d2-584e-4fb0-91d1-b6216ff2488d",
+      "name": "Get row(s) in sheet in Google Sheets1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('WhatsApp Trigger').item.json.contacts[0].wa_id }}11",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        592
+      ],
+      "id": "f46a3ed5-c350-44d0-947d-a4e8a6ccb4aa",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "phoneNumberId": "1199610669907975",
+        "recipientPhoneNumber": "={{ $('WhatsApp Trigger').first().json.messages[0].from }}\n",
+        "textBody": "={{ $json.output }}",
+        "additionalFields": {
+          "previewUrl": false
+        }
+      },
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        368
+      ],
+      "id": "62e8518e-d118-4927-92c4-81fdcb63fe74",
+      "name": "Send message",
+      "webhookId": "2b6fc3bd-7a3b-4e06-b13e-6ffba0cfe4a5",
+      "credentials": {
+        "whatsAppApi": {
+          "id": "GAuBmAOJsgNeIu4p",
+          "name": "WhatsApp account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {}
+      },
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        384
+      ],
+      "id": "e9ac4790-7354-4bde-847f-39fbf5722757",
+      "name": "WhatsApp Trigger",
+      "webhookId": "7e5106f2-d07c-4407-922a-912db9b76eaf",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "mxGizvAZpEK34O5V",
+          "name": "WhatsApp OAuth account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "baada25c-020c-4827-8269-004e291da9cb",
+              "leftValue": "={{ $json.messages ? 'yes' : 'no' }}",
+              "rightValue": "yes",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -288,
+        384
+      ],
+      "id": "e7bb9327-ac5c-4bf3-b897-245f5c7d969f",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Append or update row in sheet in Google Sheets1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Althuraya Assistant1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Althuraya Assistant1": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Althuraya Assistant1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets1": {
+      "ai_tool": [
+        [
+          {
+            "node": "Althuraya Assistant1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "Althuraya Assistant1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Althuraya Assistant1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "381b590a-54d9-4bf1-a709-fe40cfcbefbd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "535b87cf8f360a16c4b306721014f605b37b9c4ba1a7eb5f5d19b5cbde6ecdc9"
+  },
+  "id": "Izgh6y2xg46x3dcq",
+  "tags": [
+    {
+      "updatedAt": "2026-03-30T12:12:36.005Z",
+      "createdAt": "2026-03-30T12:12:36.005Z",
+      "id": "NKnk9oIBDXVA9Ljz",
+      "name": "Althuraya"
+    }
+  ]
+}

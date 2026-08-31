@@ -1,0 +1,1366 @@
+{
+  "name": "Master Autonomous Recruiter (End-to-End)",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "تقديم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Process Each Row').item.json.row_number }}",
+            "الحاله": "={{ $('Send Application Email').item.json.error ? 'فشل' : 'تم الإرسال' }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "اسم الشركة",
+              "displayName": "اسم الشركة",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "رساله الايميل",
+              "displayName": "رساله الايميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "الحاله",
+              "displayName": "الحاله",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "c4cafba1-9250-426e-a53b-d793ea9afbe9",
+      "name": "Update Status to Sent",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1824,
+        1120
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Internship Letter.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1yoCaJPri1WYPwAF4VZUzXG4ybp3j7GCM/view?usp=drivesdk"
+        },
+        "options": {
+          "binaryPropertyName": "Letter"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2864,
+        400
+      ],
+      "id": "f55a5f62-b73b-483d-9c49-78384f93a061",
+      "name": "Download file1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "jMWmBkejBrEr417q",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "College Transcript.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1WHBGkyKjA7P0ykgkq9OCyMaCp1CXIYMM/view?usp=drivesdk"
+        },
+        "options": {
+          "binaryPropertyName": "College"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3136,
+        432
+      ],
+      "id": "e1f383d5-c713-455b-a953-9187fc1a02d9",
+      "name": "Download file2",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "jMWmBkejBrEr417q",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Process Each Row').item.json.Email }}",
+        "subject": "=Software Engineering Application - Ruba Fayez Mahfoudh",
+        "emailType": "text",
+        "message": "={{ $json.text }}\n\nBest regards,\n\nRuba Fayez Mahfoudh\nSoftware Engineer\nEmail: ruba.fayez5@gmail.com\nPhone: 0572924387",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "CV"
+              }
+            ]
+          }
+        }
+      },
+      "id": "85cd2446-6df9-4ab5-b800-7fa37cd83d15",
+      "name": "6. Send Email1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        1120
+      ],
+      "webhookId": "8cf6675c-f6e8-4b00-bacf-1e8ed9d32eb9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HHGZGZOx8cUaW2SL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Act as a professional career coach writing a cold email on behalf of Ruba Fayez Mahfoudh, a Software Engineering graduate from King Saud University.\n\nWrite a concise, highly professional cold email in English to the hiring team at a tech company named: {{ $('1. Find Tech Companies (Google Maps)').item.json.title }}\n\nThe primary goal of the email is to express strong interest in joining their team for a full-time Software Engineering position or a pre-employment training/internship program.\n\nPlease highlight these key points from her resume naturally in the text:\n1. Hands-on experience in AI-driven automation (recently developed automated workflows using n8n to integrate AI).\n2. Previous internships at Althuraya and Netways focusing on full-stack development, system analysis, and redesigning business workflows using BPMN.\n3. A strong foundation in Business Analysis, Software Testing, and building innovative tech solutions.\n\nGuidelines for the email:\n- Keep it under 150 words (short and easy to read for busy managers).\n- Make it highly engaging, confident, and polite.\n- Mention that her resume is attached for their review.\n- Start directly with \"Dear Hiring Team at [Company Name]\".\n- IMPORTANT: DO NOT write a Subject line in your output. Start the email directly with \"Dear Hiring Team...\".\n- IMPORTANT: DO NOT sign off at the end. I will add my name automatically.\n",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        336,
+        2112
+      ],
+      "id": "143c7e4d-9475-4c59-a388-0a4c137024af",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        320,
+        2352
+      ],
+      "id": "27eb013e-129d-4366-a0c2-83416e1b423e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qIo9eEglnLWHRlSl",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "22aa6a7d-1693-460d-9a50-ff364aeb7321",
+      "name": "Schedule (Daily at 9 AM)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -720,
+        2096
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/compass~crawler-google-places/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchStringsArray\": [\n    \"شركات تقنية في الرياض\"\n  ],\n  \"maxCrawledPlacesPerSearch\": 3\n}\n",
+        "options": {}
+      },
+      "id": "587e6b9b-45fa-42f8-8b05-f0f0ccd63b70",
+      "name": "1. Find Tech Companies (Google Maps)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -464,
+        2096
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vdrmota~contact-info-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"startUrls\": [\n    {\n      \"url\": \"{{ $json.website }}\"\n    }\n  ],\n  \"maxRequestsPerStartUrl\": 15,\n  \"maxDepth\": 2\n}\n",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "77ccbc4f-4299-48b4-99b4-d968b81e9db8",
+      "name": "2. Scrape Emails from Websites",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        48,
+        2096
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        464,
+        2336
+      ],
+      "id": "01bc8dfc-efed-4409-b0a2-0e1c3ae46fa1",
+      "name": "Google Gemini Chat Model9",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qIo9eEglnLWHRlSl",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c609f8a4-0b19-40b4-b0da-5db98e7cd512",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -240,
+        2208
+      ],
+      "id": "de8b47a0-9f31-4a74-842a-5d62fdc67860",
+      "name": "Filter2"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "تقديم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "9a27e67c-7fe3-4469-bcbc-98a028304231",
+      "name": "Read Unsent Rows1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1072,
+        2112
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "summary",
+              "name": "summary",
+              "value": "=Processed {{ $input.all().length }} emails successfully",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "930ab422-f0d4-4672-9f0f-9a6f1dc8359b",
+      "name": "Completion Summary1",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1808,
+        1920
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "تقديم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Process Each Row1').item.json.row_number }}",
+            "الحاله": "={{ $('6. Send Email').item.json.error ? 'فشل' : 'تم الإرسال' }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "اسم الشركة",
+              "displayName": "اسم الشركة",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "رساله الايميل",
+              "displayName": "رساله الايميل",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "الايميل",
+              "displayName": "الايميل",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "الحاله",
+              "displayName": "الحاله",
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "type": "number",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1e9462ee-e648-46f8-ac45-3efec04ecd54",
+      "name": "Update Status to Sent1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2480,
+        2112
+      ],
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "7cd09ae5-c23f-4741-a1fe-03cc1b68a9c5",
+      "name": "Process Each Row1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1488,
+        2112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Ruba-Fayez-Mahfoudh.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1xfKz2NXsddTCbfWjXqmGh9ATEl5Nvhik/view?usp=drivesdk"
+        },
+        "options": {
+          "binaryPropertyName": "CV"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1712,
+        2112
+      ],
+      "id": "f45a6cb2-e3c4-4b2a-a307-2d445607db7e",
+      "name": "Download file3",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "jMWmBkejBrEr417q",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "07826229-2455-4560-8525-5593b285c763",
+              "leftValue": "={{ $json['الحاله'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1280,
+        2112
+      ],
+      "id": "0d32f30f-80f4-448a-b431-736fe5046a29",
+      "name": "Filter3"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "تقديم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "اسم الشركة": "={{ $('1. Find Tech Companies (Google Maps)').item.json.title }}",
+            "رساله الايميل": "={{ $json.text }}",
+            "الايميل ": "={{ $('2. Scrape Emails from Websites').item.json.emails ? $('2. Scrape Emails from Websites').item.json.emails.join(', ') : '' }}\n"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "اسم الشركة",
+              "displayName": "اسم الشركة",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "رساله الايميل",
+              "displayName": "رساله الايميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "الايميل ",
+              "displayName": "الايميل ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "الحاله",
+              "displayName": "الحاله",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "1e18a18b-2327-4b85-8a56-1b5ea716d105",
+      "name": "3. Add to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        768,
+        2112
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "rub.afayez13@gmail.com",
+        "subject": "=Software Engineering Application - Ruba Fayez Mahfoudh",
+        "emailType": "text",
+        "message": "={{ $('Process Each Row1').item.json['رساله الايميل'] }}\n\nBest regards,\n\nRuba Fayez Mahfoudh\nSoftware Engineer\nEmail: ruba.fayez5@gmail.com\nPhone: 0572924387",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "CV"
+              }
+            ]
+          }
+        }
+      },
+      "id": "a1d85941-dd32-4e5e-bb3f-5ba9cd4baeca",
+      "name": "6. Send Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2176,
+        2112
+      ],
+      "webhookId": "8cf6675c-f6e8-4b00-bacf-1e8ed9d32eb9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HHGZGZOx8cUaW2SL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "تقديم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "اسم الشركة": "={{ $('1. Find Tech Companies (Google Maps)1').item.json.title }}",
+            "رساله الايميل": "={{ $json.text }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "اسم الشركة",
+              "displayName": "اسم الشركة",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "رساله الايميل",
+              "displayName": "رساله الايميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "الحاله",
+              "displayName": "الحاله",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "da46591d-4bd9-4f44-806e-2955fc3ef437",
+      "name": "3. Add to Google Sheets1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        112,
+        1120
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "07826229-2455-4560-8525-5593b285c763",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "=",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        1120
+      ],
+      "id": "06ec77e4-4d94-4108-88f3-467204238ea2",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Ruba-Fayez-Mahfoudh.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1xfKz2NXsddTCbfWjXqmGh9ATEl5Nvhik/view?usp=drivesdk"
+        },
+        "options": {
+          "binaryPropertyName": "CV"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1184,
+        1120
+      ],
+      "id": "b47ccfc5-73ed-4fda-8517-6f547791a993",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "jMWmBkejBrEr417q",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "78e2a2c3-9028-45c2-ac41-c5765a9296e8",
+      "name": "Process Each Row",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        832,
+        1120
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "summary",
+              "name": "summary",
+              "value": "=Processed {{ $input.all().length }} emails successfully {{ $json.Email }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "635a2298-7812-47c4-b312-bfab800bc82e",
+      "name": "Completion Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1152,
+        928
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "تقديم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "c4d0d546-9d3d-462c-8fce-89e3fdc0b9df",
+      "name": "Read Unsent Rows",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        416,
+        1120
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c609f8a4-0b19-40b4-b0da-5db98e7cd512",
+              "leftValue": "={{ $json.website }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -896,
+        1216
+      ],
+      "id": "9d2c6eb4-f0e5-476b-9b35-e3f232956769",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        1344
+      ],
+      "id": "69e4cd0e-6697-4cd5-8e57-7d4f099ac3ba",
+      "name": "Google Gemini Chat Model8",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qIo9eEglnLWHRlSl",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vdrmota~contact-info-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"startUrls\": [\n    {\n      \"url\": \"{{ $json.website }}\"\n    }\n  ],\n  \"maxRequestsPerStartUrl\": 15,\n  \"maxDepth\": 2\n}\n",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "f6d60f54-0f25-42ae-b536-a5b21e57b209",
+      "name": "2. Scrape Emails from Websites1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -608,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/compass~crawler-google-places/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"searchStringsArray\": [\n    \"شركات تقنية في الرياض\"\n  ],\n  \"maxCrawledPlacesPerSearch\": 3\n}\n",
+        "options": {}
+      },
+      "id": "00a209ec-5412-49d7-8db9-76c76bfac7e4",
+      "name": "1. Find Tech Companies (Google Maps)1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -1120,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {}
+          ]
+        }
+      },
+      "id": "ac034dd1-50b8-4b8a-bb82-52c4467e995a",
+      "name": "Schedule (Daily at 9 AM)1",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -1376,
+        1104
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -336,
+        1360
+      ],
+      "id": "d751a6cb-56e9-4df1-9c96-921d207c7808",
+      "name": "Google Gemini Chat Model6",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qIo9eEglnLWHRlSl",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Act as a professional career coach writing a cold email on behalf of Ruba Fayez Mahfoudh, a Software Engineering graduate from King Saud University.\n\nWrite a concise, highly professional cold email in English to the hiring team at a tech company named: {{ $('1. Find Tech Companies (Google Maps)1').item.json.title }}\n\nThe primary goal of the email is to express strong interest in joining their team for a full-time Software Engineering position or a pre-employment training/internship program.\n\nPlease highlight these key points from her resume naturally in the text:\n1. Hands-on experience in AI-driven automation (recently developed automated workflows using n8n to integrate AI).\n2. Previous internships at Althuraya and Netways focusing on full-stack development, system analysis, and redesigning business workflows using BPMN.\n3. A strong foundation in Business Analysis, Software Testing, and building innovative tech solutions.\n\nGuidelines for the email:\n- Keep it under 150 words (short and easy to read for busy managers).\n- Make it highly engaging, confident, and polite.\n- Mention that her resume is attached for their review.\n- Start directly with \"Dear Hiring Team at [Company Name]\".\n- Sign off with Ruba Fayez Mahfoudh.\n",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        -320,
+        1120
+      ],
+      "id": "5da4aca7-c984-42ac-a56f-1e530e3d7371",
+      "name": "Basic LLM Chain6"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Update Status to Sent": {
+      "main": [
+        [
+          {
+            "node": "Process Each Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file1": {
+      "main": [
+        [
+          {
+            "node": "Download file2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file2": {
+      "main": [
+        []
+      ]
+    },
+    "6. Send Email1": {
+      "main": [
+        [
+          {
+            "node": "Update Status to Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "3. Add to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule (Daily at 9 AM)": {
+      "main": [
+        [
+          {
+            "node": "1. Find Tech Companies (Google Maps)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Find Tech Companies (Google Maps)": {
+      "main": [
+        [
+          {
+            "node": "Filter2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Scrape Emails from Websites": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model9": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Filter2": {
+      "main": [
+        [
+          {
+            "node": "2. Scrape Emails from Websites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Unsent Rows1": {
+      "main": [
+        [
+          {
+            "node": "Filter3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Status to Sent1": {
+      "main": [
+        [
+          {
+            "node": "Process Each Row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Each Row1": {
+      "main": [
+        [
+          {
+            "node": "Completion Summary1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download file3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file3": {
+      "main": [
+        [
+          {
+            "node": "6. Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter3": {
+      "main": [
+        [
+          {
+            "node": "Process Each Row1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Add to Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Read Unsent Rows1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6. Send Email": {
+      "main": [
+        [
+          {
+            "node": "Update Status to Sent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Add to Google Sheets1": {
+      "main": [
+        [
+          {
+            "node": "Read Unsent Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "6. Send Email1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Process Each Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Each Row": {
+      "main": [
+        [
+          {
+            "node": "Completion Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Unsent Rows": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "2. Scrape Emails from Websites1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Scrape Emails from Websites1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Find Tech Companies (Google Maps)1": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule (Daily at 9 AM)1": {
+      "main": [
+        [
+          {
+            "node": "1. Find Tech Companies (Google Maps)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model8": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain6",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain6",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain6": {
+      "main": [
+        [
+          {
+            "node": "3. Add to Google Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "2655c2f4-a2dc-4261-ac3e-480e837bb51e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ce96327e03e562162951f9352a2bc24a43572ddb18aa55275e8eb379def3c281"
+  },
+  "nodeGroups": [],
+  "id": "yG4qwpkwiMls90Fq",
+  "tags": []
+}

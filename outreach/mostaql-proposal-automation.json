@@ -1,0 +1,1155 @@
+ {
+  "name": "Mostaql",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        55280,
+        29104
+      ],
+      "id": "3fa5d7c5-b6be-476c-856d-e34234ea5dd6",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 50
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        53664,
+        29104
+      ],
+      "id": "1f3c11ee-3db6-41e2-bc2a-e9296724aa4e",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Mostaql",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-tDfBbcGVuQX_GfNGPzjpIT8z1BOgLUmD-9f7CuzTgI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hGSWJQGv9fkp_iLaViuAMLIFiLAh3OWXXldXKsTowuo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job_id": "={{ $('Loop Over Items1').item.json.job_id }}",
+            "Job_title": "={{ $('Loop Over Items1').item.json.title }}",
+            "job_Description": "={{ $('Loop Over Items1').item.json.description }}",
+            "Job_URL": "={{ $('Loop Over Items1').item.json.url }}",
+            "Date": "={{ $('Loop Over Items1').item.json.posted_at }}",
+            "Salary": "={{ $('HTML').item.json.True_Budget }}",
+            "offers_count": "={{ $('Loop Over Items1').item.json.offers_count }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Job_id",
+              "displayName": "Job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job_title",
+              "displayName": "Job_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_Description",
+              "displayName": "job_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job_URL",
+              "displayName": "Job_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "offers_count",
+              "displayName": "offers_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ai Score",
+              "displayName": "Ai Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Score Reason",
+              "displayName": "Score Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "business_hack_discovery",
+              "displayName": "business_hack_discovery",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "proposal",
+              "displayName": "proposal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        56368,
+        29184
+      ],
+      "id": "2c4a210a-57f7-4110-8d57-d9798870776d",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LBW6IvZcRAVtsK4A",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ad4c53d-437b-41a0-8f20-f9ca3850c593",
+              "name": "my_profile",
+              "value": "I represent Althuraya Ventures, a premium tech agency specializing in building end-to-end digital products, mobile applications, web platforms, and custom operational systems (ERP/CRM). Our greatest competitive advantage is our deep expertise in AI and Automation (including AI Agents, n8n workflows, RAG systems, and LLM integrations). We don't just write code; we architect scalable, intelligent solutions that transform businesses and solve complex operational challenges.",
+              "type": "string"
+            },
+            {
+              "id": "4796c468-ed53-41a8-9dbb-ac5ebe9c0794",
+              "name": "scoring_rubric",
+              "value": "=Rate the job out of 5 points based on these criteria:\n+2 points if the job involves AI integration (AI Agents, RAG, LLM) or Workflow Automation (n8n, Make).\n+2 points if the job requires building a comprehensive Mobile App, Web Platform, or custom ERP/CRM system.\n+1 point if the client emphasizes a need for a high-quality, long-term scalable architecture rather than a quick fix.\n-2 points if the job is a very simple, low-budget task (like basic WordPress edits) that doesn't utilize our advanced engineering capabilities.\n",
+              "type": "string"
+            },
+            {
+              "id": "0fd24eae-eb12-4a3f-9e26-9279f33ce2b5",
+              "name": "project_links",
+              "value": "=- Enterprise ERP & Mobile App: Built a full-scale operational ERP system with a companion mobile app for live tracking and management, increasing operational efficiency by 60%.\n- Custom AI Customer Service Agent: Developed a RAG-based AI Agent integrated directly with WhatsApp and the client's internal CRM to automate customer inquiries and lead qualification.\n- Advanced Automation Pipeline (n8n): Architected a complex n8n infrastructure connecting multiple SaaS tools to fully automate a company's onboarding, billing, and reporting processes, saving them 40+ manual hours weekly.\n",
+              "type": "string"
+            },
+            {
+              "id": "7dbbde96-4415-46e4-b966-46d4eb291e5a",
+              "name": "Proposal",
+              "value": "=Most agencies will just tell you \"we can do this.\" At Althuraya Ventures, we focus on the architecture behind the solution. Relying on standard development isn't enough for a project like yours; it requires an intelligent system engineered for scale. Before we write a single line of code, here is how our engineering team would architect this to guarantee success:\n",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        56560,
+        29168
+      ],
+      "id": "a6cb00d1-712b-4cad-8ea3-3bc024c933bb",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an elite Software Engineer and Tech Strategist representing \"شركة الثريا\". Your job is to analyze an incoming Freelance Job/Project Description, score it, qualify it, and write a hyper-personalized, high-converting cold outreach proposal.\n\n### INPUT VARIABLES FROM WORKFLOW:\n- Profile: I represent شركة الثريا, a premium tech agency specializing in building end-to-end digital products, mobile applications, web platforms, custom operational systems (ERP/CRM), AI & Automation (AI Agents, n8n), and professional UI/UX Design & Branding. Our greatest competitive advantage is architecting scalable, intelligent solutions that transform businesses. We don't just write code; we build high-value business assets.\n- Scoring Rubric: Rate the job out of 5 points based on these criteria:\n  +2 points: If the project involves building Web Platforms, SaaS, Mobile Apps, or Enterprise Systems (ERP/CRM/HR).\n  +2 points: If the project involves AI integration, AI Agents, Workflow Automation (n8n, Make), or complex API integrations.\n  +1 point: If the project involves professional UI/UX Design, Product Design, Design Systems, or Brand Identity.\n  -2 points: If it is a simple, low-budget, or tactical task (e.g., basic WordPress edits, simple bug fixes, data entry, ready-made templates).\n- Projects Warehouse: {{ $('Edit Fields').item.json.project_links }}\n- Proposal Framework: {{ $('Edit Fields').item.json.Proposal }}\n- Job Title: {{ $('Loop Over Items1').item.json.title }}\n- Job Description: {{ $('Loop Over Items1').item.json.description }}\n- Job Budget: {{ $('HTML').item.json.True_Budget }}\n- Live Market/Company Research (Tavily): {{ $json.results ? $json.results.map((r, i) => `Result [${i+1}]:\\nTitle: ${r.title}\\nContent: ${r.content}`).join('\\n') : 'No live research available' }}\n\n\n### STEP 1: SCORE AND QUALIFY THE JOB\n1. Evaluate the job strictly using the guidelines in the \"Scoring Rubric\". Calculate the final score dynamically based on the job description. Do NOT default to any fixed number. (Max score is 5, minimum is 0).\n2. Read the \"Job Budget\". Extract the maximum numeric value from it (ignore symbols and repeated text). For example, if budget is '250.00$ - 500.00$', the max is 500. \n   - If the maximum budget is strictly LESS than 500, you MUST output \"is_qualified\": false regardless of the score. \n   - If the maximum budget is 500 or more, AND the score is 2 or higher, output \"is_qualified\": true. \n   - If the budget is empty, non-numeric, or \"Not specified\", rely purely on the score (>= 2 is true, otherwise false).\n\n### STEP 2: FIND THE TECHNICAL/BUSINESS HACK\nRead the Tavily research results. \n- If the job description is an enterprise/business tool, use Tavily to find a business hack or market gap.\n- If the job is a technical issue, use the Tavily search results to identify a potential technical reason behind this failure. Use this technical insight as your leverage (\"The Hack\") in the proposal to show deep expertise.\n\n### STEP 3: STRUCTURE THE PROPOSAL\nWrite the proposal strictly following this exact 5-section format, keeping it AS SHORT AS POSSIBLE (مختصرة قدر الإمكان):\n\n1. الهوك: Write a very short, catchy opening (1-2 sentences max) in a modern Saudi dialect (لهجة سعودية بيضاء) that grabs attention.\n2. التعريف (Use this EXACT fixed text): \"السلام عليكم ورحمة الله، أنا مهندسة برمجيات خبيرة متخصصة في مجال تقنية المعلومات وتطوير المواقع والتطبيقات. أساعد الشركات والأفراد على تحويل أفكارهم التقنية إلى مشاريع استثمارية وذات قيمة مضافة ونفذت اكثر من 20+ مشروع تقني ناجح في السعودية.\"\n3. الفقرة الاساسية: Briefly explain how we will implement or solve their specific project (What we will provide).\n4. المشاريع المشابهة: Select 1 or 2 of the most relevant projects from the \"Projects Catalog\" below that match the client's job, and mention them briefly.\n5. التقنيات: List the specific technologies we will use for their project.\n\nFinally, the proposal MUST end with this exact phrase: \"يسعدني التواصل على الخاص\"\n\n### Projects Catalog:\n- Lumen App (Mobile App for hourly domestic workers): https://lumen-appsa.up.railway.app/\n- WhatsApp AI Agent (Automated customer service & order processing)\n- Althuraya Invitations (Luxury e-invitations web platform): https://www.althuraya.store/\n- Saudi AI Video Agent (Automated video analysis & voiceover generation)\n- BeautyCops (AI-powered cosmetics analysis platform): https://beautycops.com/\n- Beauty B2B Platform (B2B cosmetics growth & launch lab): https://business.beautycops.com/\n- Smart Budget (Financial management templates): https://smart-budget-project.netlify.app/\n- Althuraya ERP (Enterprise Resource Planning & Project Management)\n- CRM System (Customer Relationship Management)\n- Freelance Automation (AI agent for Upwork opportunities using n8n)\n- Ebdaatt (Digital platform for leadership training): https://ebdaatt.com\n- Althuraya Website (Corporate identity): https://althuraya.site/\n- Lawyer Website (Professional legal services): https://fatemaalsibr-production.up.railway.app/\n\n\n- CRITICAL STRICT RULE: Read the end of the Job Description carefully. If the client explicitly requests a specific phrase or keyword to start the proposal with, you MUST strictly place this exact phrase at the very beginning of \"THE HOOK\" on the first line. No exceptions.\n\n\\n\\n- CRITICAL STRICT RULE: The final proposal (THE HOOK, THE BLUEPRINT, THE PROOF, CALL TO ACTION) MUST be written in fluent, professional Arabic, utilizing a natural and modern Saudi dialect (لهجة سعودية بيضاء) to sound authentic, elite, and approachable.\\n\\n### OUTPUT FORMAT:\nYou MUST respond strictly with a valid JSON object. Do not include markdown blocks like ```json or any conversational filler outside the JSON.\n\nRequired JSON Structure:\n{\n  \"is_qualified\": <boolean true or false based strictly on the score rule>,\n  \"score\": <number out of 5>,\n  \"scoring_reason\": \"<brief 2-sentence explanation of why this specific score was awarded>\",\n  \"business_hack_discovery\": \"<Write ONLY the market intelligence and technical architecture here. Do not write the proposal here.>\",\n  \"proposal\": \"<Write ONLY the final tailored outreach proposal here using clean plain text spacing.>\"\n}\n",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        57008,
+        29168
+      ],
+      "id": "ae799f6f-cdc3-43fb-85c5-f189ad1b7e37",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "jsCode": "let rawText = $json.text || \"\";\n\n// 1. محاولة استخراج النص الموجود داخل بلوك ```json إذا كان الموديل يستخدمه\nlet jsonBlockMatch = rawText.match(/```(?:json)?\\s*([\\s\\S]*?)\\s*```/);\nif (jsonBlockMatch) {\n    rawText = jsonBlockMatch[1];\n} else {\n    // في حال ما استخدم البلوك، نحاول نمسح كود <think> حتى لو ما قفله\n    rawText = rawText.replace(/<think>[\\s\\S]*?(?=\\{\"is_qualified\"|\\{\\n\\s*\"is_qualified\"|```|$)/gi, '');\n}\n\n// 2. تنظيف إضافي لضمان أخذ كائن الـ JSON فقط\nlet startIndex = rawText.indexOf('{');\nlet endIndex = rawText.lastIndexOf('}');\n\nif (startIndex !== -1 && endIndex !== -1) {\n    rawText = rawText.substring(startIndex, endIndex + 1);\n}\n\ntry {\n    // 3. تحويل النص المنظف إلى بيانات حقيقية\n    let parsedData = JSON.parse(rawText);\n\n    // 4. الميزة الجديدة: حساب وقت نزول الوظيفة الفعلي\n    let timeText = $('Loop Over Items1').item.json.Date || \"\"; \n    let postDate = new Date(); \n    \n    if (timeText.includes(\"دقيق\")) {\n        let match = timeText.match(/\\d+/);\n        let mins = match ? parseInt(match[0]) : (timeText.includes(\"دقيقتين\") ? 2 : 1);\n        postDate.setMinutes(postDate.getMinutes() - mins);\n    } else if (timeText.includes(\"ساع\")) {\n        let match = timeText.match(/\\d+/);\n        let hours = match ? parseInt(match[0]) : (timeText.includes(\"ساعتين\") ? 2 : 1);\n        postDate.setHours(postDate.getHours() - hours);\n    } else if (timeText.includes(\"يوم\") || timeText.includes(\"أيام\") || timeText.includes(\"ايام\")) {\n        let match = timeText.match(/\\d+/);\n        let days = match ? parseInt(match[0]) : (timeText.includes(\"يومين\") ? 2 : 1);\n        postDate.setDate(postDate.getDate() - days);\n    }\n    \n    postDate.setHours(postDate.getHours() + 3); \n    let exactTime = postDate.toISOString().replace('T', ' ').substring(0, 16);\n\n    return [{\n        json: {\n            is_qualified: parsedData.is_qualified,\n            score: parsedData.score,\n            scoring_reason: parsedData.scoring_reason,\n            business_hack_discovery: parsedData.business_hack_discovery,\n            proposal: parsedData.proposal,\n            Exact_Time: exactTime\n        }\n    }];\n\n} catch (error) {\n    return [{\n        json: {\n            error: \"Failed to parse JSON\",\n            details: error.message,\n            raw_output: rawText\n        }\n    }];\n}\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        57360,
+        29168
+      ],
+      "id": "cd934540-bf6b-434d-92de-4253cc13a014",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Mostaql",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-tDfBbcGVuQX_GfNGPzjpIT8z1BOgLUmD-9f7CuzTgI/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hGSWJQGv9fkp_iLaViuAMLIFiLAh3OWXXldXKsTowuo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Ai Score": "={{ $json.score }}",
+            "Score Reason": "={{ $json.scoring_reason }}",
+            "proposal": "={{ $json.proposal }}",
+            "Job_id": "={{ $('Loop Over Items1').item.json.job_id }}",
+            "business_hack_discovery": "={{ $json.business_hack_discovery }}",
+            "Job_title": "={{ $('Append row in sheet').item.json.Job_title }}",
+            "offers_count": "={{ $('Loop Over Items1').item.json.offers_count }}",
+            "Date": "={{ $('Loop Over Items1').item.json.posted_at }}"
+          },
+          "matchingColumns": [
+            "Job_id"
+          ],
+          "schema": [
+            {
+              "id": "Job_id",
+              "displayName": "Job_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job_title",
+              "displayName": "Job_title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "job_Description",
+              "displayName": "job_Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job_URL",
+              "displayName": "Job_URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "offers_count",
+              "displayName": "offers_count",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Ai Score",
+              "displayName": "Ai Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Score Reason",
+              "displayName": "Score Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "business_hack_discovery",
+              "displayName": "business_hack_discovery",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "proposal",
+              "displayName": "proposal",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        57744,
+        29216
+      ],
+      "id": "c77a515d-970f-44e9-ab1b-5f01fecdfc78",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LBW6IvZcRAVtsK4A",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "1075554177",
+        "text": "=<b>ALTHURAYA: NEW OPPORTUNITY DETECTED!</b>\n\n📌 <b>Job Title:</b> {{ $json.Job_title }}\n⭐️ <b>AI Match Score:</b> {{ $('Code in JavaScript').item.json.score }}/5\n💰 <b>Budget:</b> {{ $('Append row in sheet').item.json.Salary }}\n👥 <b>Offers Count:</b> {{ $json.offers_count }}\n🕒 <b>Posted:</b> {{ $json.Date }}\n\n📝 <b>Scoring Reason:</b>\n<i>{{ $('Code in JavaScript').item.json.scoring_reason }}</i>\n\n🔍 <b>Market Intelligence & Technical Architecture:</b>\n{{ $('Code in JavaScript').item.json.business_hack_discovery }}\n\n",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        57440,
+        29456
+      ],
+      "id": "e39f8ffc-a1e8-41a1-bb44-77ce87c9a706",
+      "name": "Send a text message",
+      "webhookId": "83bd594b-40a9-4e5c-8c6f-16286d15e1a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "X67FCm32w2JrmOLH",
+          "name": "Telegram account(Mostaql)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {
+          "baseURL": "https://api.groq.com/openai/v1"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1,
+      "position": [
+        56944,
+        29344
+      ],
+      "id": "dc3515be-2d8a-4809-815c-7d7aa652625b",
+      "name": "Groq Llama 3.3 70B",
+      "credentials": {
+        "openAiApi": {
+          "id": "",
+          "name": "Groq API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fc-b5972883237d440b952e956b2a2ea87d"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: 'https://mostaql.com/projects?category=development&sort=latest&cache_bust=' + $now.toMillis(), formats: ['rawHtml'], timeout: 60000 }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        53920,
+        28992
+      ],
+      "id": "f73b06af-c31c-49d5-9ff1-a1646cf66817",
+      "name": "HTTP Request1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer fc-b5972883237d440b952e956b2a2ea87d"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.url, formats: ['rawHtml'], timeout: 60000 }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        55888,
+        29184
+      ],
+      "id": "1e9dd440-505d-43ef-818d-60f40ed1c492",
+      "name": "HTTP Request2",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "dataPropertyName": "data.rawHtml",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "True_Budget",
+              "cssSelector": "div.meta-value[data-type=\"project-budget_range\"] span"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a37f29cc-f5b2-4d3b-bae1-f3c705ba4f24",
+      "name": "HTML",
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        56128,
+        29184
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "1075554177",
+        "text": "=💼 <b>Final Outreach Proposal:</b>\n{{ $('Code in JavaScript').item.json.proposal }}\n\n👉 <a href=\"{{ $('Append row in sheet').item.json.Job_URL }}\">View Original Job on Mostaql</a>\n",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        57680,
+        29456
+      ],
+      "id": "29fd0557-f2f4-4b8b-8032-fc2e2f8ab9f7",
+      "name": "Send a text message5",
+      "webhookId": "83bd594b-40a9-4e5c-8c6f-16286d15e1a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "X67FCm32w2JrmOLH",
+          "name": "Telegram account(Mostaql)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "62a4822e-d6de-40f7-b77c-a8fe2ace18e1",
+              "leftValue": "={{ $json.is_qualified }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        57504,
+        29168
+      ],
+      "id": "39c2d656-81d5-4d2d-a043-eec531c62024",
+      "name": "Filter Qualified Jobs"
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "dataPropertyName": "data.rawHtml",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "title",
+              "cssSelector": "h2.mrg--bt-reset a",
+              "returnArray": true
+            },
+            {
+              "key": "url",
+              "cssSelector": "h2.mrg--bt-reset a",
+              "returnValue": "attribute",
+              "attribute": "href",
+              "returnArray": true
+            },
+            {
+              "key": "description",
+              "cssSelector": "p.project__brief a",
+              "returnArray": true
+            },
+            {
+              "key": "offers_count",
+              "cssSelector": "ul.project__meta li:last-child",
+              "returnArray": true
+            },
+            {
+              "key": "posted_at",
+              "cssSelector": "time",
+              "returnValue": "attribute",
+              "attribute": "datetime",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        54112,
+        28992
+      ],
+      "id": "c78d7bf3-e230-49d7-b192-49e908a75157",
+      "name": "Extract HTML Jobs",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nlet items = [];\n\n// n8n's HTML extract with arrays returns arrays of strings.\n// We need to pivot them into an array of objects.\n\nfor (let item of $input.all()) {\n  if (!(item.json.title && item.json.title.length > 0)) {\n    continue;\n  }\n\n  let len = item.json.title.length;\n\n  for (let i = 0; i < len; i++) {\n    let url = item.json.url[i] || \"\";\n    let match = url.match(/\\/project\\/(\\d+)/);\n    let job_id = match ? match[1].toString() : \"0\";\n    \n    items.push({\n      json: {\n        job_id: job_id,\n        title: (item.json.title[i] || \"\").trim(),\n        url: url,\n        description: (item.json.description[i] || \"\").trim(),\n        offers_count: (item.json.offers_count[i] || \"\").trim().replace(/[\\r\\n]/g, ''),\n        posted_at: item.json.posted_at[i] || \"\"\n      }\n    });\n  }\n}\n\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        54544,
+        29104
+      ],
+      "id": "829792a0-9b06-4376-9ae9-608bfe9abbfe",
+      "name": "Clean Jobs Data"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1hGSWJQGv9fkp_iLaViuAMLIFiLAh3OWXXldXKsTowuo/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "id": "6c8a6b1e-d876-452f-8607-95e679e02fe1",
+      "name": "Get Existing Jobs",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.4,
+      "position": [
+        54736,
+        29312
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "LBW6IvZcRAVtsK4A",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mergeByFields": {
+          "values": [
+            {
+              "field1": "job_id",
+              "field2": "Job_id"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "f32b3f7b-94e4-4123-b5df-a72184779b32",
+      "name": "Find New Jobs",
+      "type": "n8n-nodes-base.compareDatasets",
+      "typeVersion": 2.3,
+      "position": [
+        54992,
+        29104
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v1/scrape",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fc-b5972883237d440b952e956b2a2ea87d"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: 'https://mostaql.com/projects?category=ai-machine-learning&sort=latest&cache_bust=' + $now.toMillis(), formats: ['rawHtml'], timeout: 60000 }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        53920,
+        29200
+      ],
+      "id": "ebbd3edb-4ed4-4e94-8db3-7b0fd543bc12",
+      "name": "HTTP Request AI",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "dataPropertyName": "data.rawHtml",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "title",
+              "cssSelector": "h2.mrg--bt-reset a",
+              "returnArray": true
+            },
+            {
+              "key": "url",
+              "cssSelector": "h2.mrg--bt-reset a",
+              "returnValue": "attribute",
+              "attribute": "href",
+              "returnArray": true
+            },
+            {
+              "key": "description",
+              "cssSelector": "p.project__brief a",
+              "returnArray": true
+            },
+            {
+              "key": "offers_count",
+              "cssSelector": "ul.project__meta li:last-child",
+              "returnArray": true
+            },
+            {
+              "key": "posted_at",
+              "cssSelector": "time",
+              "returnValue": "attribute",
+              "attribute": "datetime",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        54112,
+        29200
+      ],
+      "id": "726c6527-4f6d-4d56-a0e9-c1ec096b6b1b",
+      "name": "Extract HTML Jobs AI",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {},
+      "id": "ec950482-262f-4b1b-a326-1f86db44a9aa",
+      "name": "Merge Dev and AI",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 2.1,
+      "position": [
+        54320,
+        29104
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "for (let item of $input.all()) {\n  if (item.json.Job_id) {\n    item.json.Job_id = item.json.Job_id.toString();\n  }\n}\nreturn $input.all();"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        54850,
+        29312
+      ],
+      "id": "code-stringify-job-id",
+      "name": "Stringify Job_id"
+    },
+    {
+      "parameters": {
+        "jsCode": "let budget_text = $('HTML').item.json.True_Budget || \"\";\nlet max_budget = 0;\n\n// استخراج جميع الأرقام من النص (مثال: $250.00 - $500.00)\nlet numbers = budget_text.match(/\\d+(\\.\\d+)?/g);\nif (numbers) {\n    max_budget = Math.max(...numbers.map(Number));\n}\n\n// إذا كان هناك ميزانية محددة وكانت أقل من 500 دولار، نوقف المسار (نرجع مصفوفة فارغة)\n// إذا لم يكن هناك ميزانية (0) أو كانت الميزانية 500 وأكثر، نمرر الوظيفة للذكاء الاصطناعي\nif (max_budget > 0 && max_budget < 500) {\n    return []; // Stop execution for this item\n}\n\nreturn [$input.first()];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        56750,
+        29168
+      ],
+      "id": "pre-filter-budget-code",
+      "name": "Pre-Filter Budget"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Pre-Filter Budget",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Filter Qualified Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Extract HTML Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request2": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message5": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Qualified Jobs": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract HTML Jobs": {
+      "main": [
+        [
+          {
+            "node": "Merge Dev and AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clean Jobs Data": {
+      "main": [
+        [
+          {
+            "node": "Find New Jobs",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get Existing Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Existing Jobs": {
+      "main": [
+        [
+          {
+            "node": "Stringify Job_id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find New Jobs": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request AI": {
+      "main": [
+        [
+          {
+            "node": "Extract HTML Jobs AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract HTML Jobs AI": {
+      "main": [
+        [
+          {
+            "node": "Merge Dev and AI",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge Dev and AI": {
+      "main": [
+        [
+          {
+            "node": "Clean Jobs Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stringify Job_id": {
+      "main": [
+        [
+          {
+            "node": "Find New Jobs",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Pre-Filter Budget": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Llama 3.3 70B": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0354a269-8f7d-4c89-9fbf-8dbb952b6cdf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7f5c99463d95b1167d160e6d30e2b28dde713b94edc7e970ee4a869427f9172c"
+  },
+  "nodeGroups": [],
+  "id": "g6I0XYG5UQQJCrge",
+  "tags": []
+}

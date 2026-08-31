@@ -1,0 +1,536 @@
+{
+  "name": "Maps List Autonomous Recruiter V2",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a3607e24-4a11-49d4-806a-6f1da970b76d",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1792,
+        3248
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "الشركات",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xK6GL0kQ-1x2QQLHaTxrWg-iPOPi-JA096ZLR-8DPPo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xK6GL0kQ-1x2QQLHaTxrWg-iPOPi-JA096ZLR-8DPPo/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "e9aaa4b3-34e0-409b-ac18-501543c8b16c",
+      "name": "Read Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -1600,
+        3248
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().filter(item => {\n  const status = item.json['الحاله'];\n  const name = item.json['الشركة'];\n  return name && status !== 'تم الإرسال';\n}).slice(0, 3);"
+      },
+      "id": "db0794bf-6ae2-4cad-970a-e5f1ba8160d1",
+      "name": "Filter Pending (Max 50)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1392,
+        3248
+      ],
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/compass~crawler-google-places/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"searchStringsArray\": [\n    \"{{ $json['اسم الشركة'] }} الرياض\"\n  ],\n  \"maxCrawledPlacesPerSearch\": 1\n}",
+        "options": {}
+      },
+      "id": "dc9761b9-64f4-40c4-8262-a3bc613fc621",
+      "name": "1. Find Website (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -976,
+        3248
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const place = $input.first().json;\nif (place && place.website) {\n  return [{ json: { website: place.website, companyName: $('Process 1 by ').item.json['اسم الشركة'], row_number: $('Process 1 by ').item.json.row_number } }];\n} else {\n  return [];\n}"
+      },
+      "id": "aa8a5f7c-6df1-42c1-8fbc-1b90b8b3da99",
+      "name": "Extract Website",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -784,
+        3248
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vdrmota~contact-info-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN&memory=1024",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"startUrls\": [\n    {\n      \"url\": \"{{ $json.website }}\"\n    }\n  ],\n  \"maxRequestsPerStartUrl\": 10,\n  \"maxDepth\": 1\n}",
+        "options": {}
+      },
+      "id": "072b001d-87b9-479a-b0c6-e680183f3109",
+      "name": "2. Scrape Emails (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        -384,
+        3248
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c7aa139a",
+              "leftValue": "={{ $json.emails[0] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -192,
+        3248
+      ],
+      "id": "cb0c860a-26bf-4a1f-9dfd-7606f6546601",
+      "name": "If Emails Found"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Output exactly the following email template, replacing '[Company]' with the company name '{{ $('Extract Website').item.json.companyName }}'. Do NOT add any subject line or sign-off at the end, just output the body text.\n\nTemplate:\nDear [Company] Hiring Team,\n\nI hope this email finds you well.\n\nI am writing to express my strong interest in joining your distinguished team for a full-time position or an internship program in a Software Engineering or Business Analysis capacity. As a fresh Software Engineering graduate from King Saud University, I have consistently strived to achieve milestones that combine technical and analytical skills, such as proudly representing my university in the national \"Thakaa U\" program.\n\nHaving closely followed [Company]’s projects and innovative digital solutions, I believe my background provides a strategic advantage in business analysis: the ability to serve as the ideal liaison between business stakeholders and technical teams.\n\nDuring my completed internships at Al-Thuraya and Netways, I gained practical experience in requirements elicitation, drafting Business Requirements Documents (BRD), and aligning technical system capabilities with project objectives. Furthermore, my hands-on experience developing integrated applications, such as the \"Yaqadha\" app and the \"Taleeq\" game, has enabled me to master analyzing user needs, designing system workflows, and conducting QA & Testing to ensure the final product meets the initial requirements.\n\nMy technical proficiency allows me to translate complex business needs into clear, precise technical specifications. I am highly motivated to leverage my analytical mindset and problem-solving skills to contribute to building practical solutions that enhance efficiency and user experience at [Company].\n\nI have attached my resume for your consideration to provide more details about my projects and background. I would welcome the opportunity to discuss how my skills can support your current and future goals.\n\nThank you for your time and consideration. I look forward to hearing from you.\n\nNote: In the spirit of automation, this email was delivered through an automated workflow, one small example of the technologies I enjoy building and working with.",
+        "hasOutputParser": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        16,
+        3248
+      ],
+      "id": "c282358b-b0db-46cb-a955-b00ea447ba3b",
+      "name": "AI Write Email"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "a548f2af-cc2d-4e79-85dc-9f30e5cf1528",
+      "name": "Process 1 by ",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        -1200,
+        3248
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 10
+      },
+      "id": "52c5754a-6e80-4412-b4d2-0518afebf95b",
+      "name": "Wait1",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -592,
+        3248
+      ],
+      "webhookId": "4750c839-3f52-4b21-9981-dfcc396ebc14"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        64,
+        3504
+      ],
+      "id": "893fcbcb-ed97-4931-bfa3-e8f3d65e29f1",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qIo9eEglnLWHRlSl",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Ruba_Fayez_MahfoudhCV.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1Q8147wEa48QLrhYnab2NJa_Ox07PPPAM/view?usp=drivesdk"
+        },
+        "options": {
+          "binaryPropertyName": "CV"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        464,
+        3248
+      ],
+      "id": "8bb3c9a4-5ffc-43e2-8de3-765e8e8baed1",
+      "name": "Download CV1",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "jMWmBkejBrEr417q",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('2. Scrape Emails (Apify)').item.json.emails.join(', ') }}",
+        "subject": "=Software Engineering Application - Ruba Fayez Mahfoudh",
+        "emailType": "text",
+        "message": "={{ $('AI Write Email').item.json.text }}\n\nBest regards,\n\nRuba Fayez\nSoftware Engineering Graduate\n0572924387",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "CV"
+              }
+            ]
+          }
+        }
+      },
+      "id": "23624269-5615-49d6-bc5f-f75ec4100ccb",
+      "name": "Send Application Email1",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        688,
+        3248
+      ],
+      "webhookId": "7f91f8fc-ae02-4990-9a83-99fd8dfedccf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HHGZGZOx8cUaW2SL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "تقديم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "اسم الشركة": "={{ $('Process 1 by ').item.json.title }}",
+            "رساله الايميل": "={{ $('AI Write Email').item.json.text }}",
+            "الايميل ": "={{ $('2. Scrape Emails (Apify)').item.json.emails.join(', ') }}",
+            "الحاله": "تم الإرسال"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "اسم الشركة",
+              "displayName": "اسم الشركة",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "رساله الايميل",
+              "displayName": "رساله الايميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "الايميل ",
+              "displayName": "الايميل ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "الحاله",
+              "displayName": "الحاله",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "4ae1e10e-c9fd-47c0-a9af-d2138b83d62a",
+      "name": "Save to Sheets1",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1072,
+        3456
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Read Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "Filter Pending (Max 50)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Pending (Max 50)": {
+      "main": [
+        [
+          {
+            "node": "Process 1 by ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Find Website (Apify)": {
+      "main": [
+        [
+          {
+            "node": "Extract Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Website": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Scrape Emails (Apify)": {
+      "main": [
+        [
+          {
+            "node": "If Emails Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If Emails Found": {
+      "main": [
+        [
+          {
+            "node": "AI Write Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Process 1 by ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Write Email": {
+      "main": [
+        [
+          {
+            "node": "Download CV1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process 1 by ": {
+      "main": [
+        [],
+        [
+          {
+            "node": "1. Find Website (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "2. Scrape Emails (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Write Email",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download CV1": {
+      "main": [
+        [
+          {
+            "node": "Send Application Email1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Application Email1": {
+      "main": [
+        [
+          {
+            "node": "Save to Sheets1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Sheets1": {
+      "main": [
+        [
+          {
+            "node": "Process 1 by ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "137af2f3-f11f-4426-9de5-78ee3d2a20ce",
+  "meta": {
+    "instanceId": "ce96327e03e562162951f9352a2bc24a43572ddb18aa55275e8eb379def3c281"
+  },
+  "nodeGroups": [],
+  "id": "CIbHg70Xi5bt3cMM",
+  "tags": []
+}

@@ -1,0 +1,2306 @@
+{
+  "name": "Althuraya Telegram Bot - Designers",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -448,
+        80
+      ],
+      "id": "c3f81603-2d7c-4a28-9508-9771e2bfe2db",
+      "name": "Telegram Trigger",
+      "webhookId": "d6d05795-d66b-4ca9-b897-5e1af7d50f56",
+      "executeOnce": false,
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "283ad8f0-ae27-4c77-8d7b-6777d0530c84",
+              "leftValue": "={{ $json[\"Chat ID\"] !== undefined }} ",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -64,
+        80
+      ],
+      "id": "fb3e2164-8390-4b9e-afcd-b61ba0e73b5c",
+      "name": "Check Chat ID"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 368652982,
+          "mode": "list",
+          "cachedResultName": "بيانات المصممين",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=368652982"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Chat ID",
+              "lookupValue": "={{ $json.message?.from?.id || $json.callback_query?.from?.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -240,
+        80
+      ],
+      "id": "9bd1244f-9c44-4f7e-89f8-b6c2bd1b6b8b",
+      "name": "Get row(s) in sheet (Designers)",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "=مرحباً بعودتك مجدداً في نظام إدارة الثريا ✨\n\nنسعد بوجودك معنا، يرجى اختيار أحد الخيارات:",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "عرض الطلبات",
+                    "additionalFields": {
+                      "callback_data": "view_orders"
+                    }
+                  },
+                  {
+                    "text": "تحديث حالتي",
+                    "additionalFields": {
+                      "callback_data": "update_designer_status"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        1344
+      ],
+      "id": "1fe58ea9-9fb0-4660-bc4a-5c39d45717e3",
+      "name": "Welcome Message",
+      "webhookId": "cfc34968-ca4c-4bdc-a254-35ee5b42dd99",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "نعتذر، هذه الخدمة مخصصة فقط لمصممي الثريا حاليًا. شكرًا لتفهمك 🙏",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        176
+      ],
+      "id": "9e775136-f5c6-4cba-9621-3a8d6560e391",
+      "name": "Rejection Message",
+      "webhookId": "cfc34968-ca4c-4bdc-a254-35ee5b42dd99",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "={{ $json.message }}",
+        "replyMarkup": "forceReply",
+        "forceReply": {
+          "force_reply": true
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1024,
+        112
+      ],
+      "id": "60664d9d-e650-40a2-852f-784755683870",
+      "name": "View orders in one message",
+      "webhookId": "b87065a0-2f59-4f4d-b451-a737895374a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "طلبات التصميم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        112
+      ],
+      "id": "347d1cbd-30ed-4a8c-b5a6-d315d39988d8",
+      "name": "Get row(s) in sheet (Design Orders)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 11,
+        "output": "={{\n  ($('Telegram Trigger').item.json.callback_query?.data === \"update_designer_status\") ? 0 :\n\n  ($('Telegram Trigger').item.json.callback_query?.data === \"available_status\") ? 1 :\n\n  ($('Telegram Trigger').item.json.callback_query?.data === \"unavailable_status\") ? 2 :\n\n  ($('Telegram Trigger').item.json.callback_query?.data === \"view_orders\") ? 3 :\n\n  ($('Telegram Trigger').item.json.callback_query?.data === \"pending\") ? 4 :\n\n  ($('Telegram Trigger').item.json.callback_query?.data === \"in_progress\") ? 5 :\n\n  ($('Telegram Trigger').item.json.callback_query?.data === \"completed\") ? 6 :\n\n  // Number\n(\n  /^\\d+$/.test(( $('Telegram Trigger').item.json.message?.text || \"\" ).trim())) ? 7 : \n\n// Files\n(\n  $('Telegram Trigger').item.json.message?.document ||\n  $('Telegram Trigger').item.json.message?.photo ||\n  $('Telegram Trigger').item.json.message?.video || \n  $('Telegram Trigger').item.json.message?.animation\n) ? 8 :\n\n// Links\n  ( /(https?:\\/\\/|www\\.)\\S+/.test(( $('Telegram Trigger').item.json.message?.text || \"\" ).trim()) )  ? 9 :\n\n  ($('Telegram Trigger').item.json.callback_query?.data === \"main_menu\") ? 10 :\n\n  // Other\n  10\n}}"
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        304,
+        -80
+      ],
+      "id": "6597e17e-6ad2-471a-af31-899ad4506e94",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "لضمان تنظيم تدفق العمل وتوزيع الطلبات بدقة، \n\nيرجى تحديد حالة توافرك الحالية من القائمة:",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "متاح لاستقبال الطلبات",
+                    "additionalFields": {
+                      "callback_data": "available_status"
+                    }
+                  },
+                  {
+                    "text": "غير متاح حاليًا",
+                    "additionalFields": {
+                      "callback_data": "unavailable_status"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "العودة إلى القائمة الرئيسية",
+                    "additionalFields": {
+                      "callback_data": "main_menu"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        -416
+      ],
+      "id": "f8ee7e5e-e779-44ea-935c-6691baf374fc",
+      "name": "update designer status (available or unavailable)",
+      "webhookId": "cfc34968-ca4c-4bdc-a254-35ee5b42dd99",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 368652982,
+          "mode": "list",
+          "cachedResultName": "بيانات المصممين",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=368652982"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "حالة المصمم": "متوفر",
+            "Chat ID": "={{ $json['Chat ID'] }}"
+          },
+          "matchingColumns": [
+            "Chat ID"
+          ],
+          "schema": [
+            {
+              "id": "اسم المصمم",
+              "displayName": "اسم المصمم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Chat ID",
+              "displayName": "Chat ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "حالة المصمم",
+              "displayName": "حالة المصمم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "عدد التصاميم المنجزة",
+              "displayName": "عدد التصاميم المنجزة",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        -240
+      ],
+      "id": "ae031be1-7ec3-4959-8bb6-7e4646ed1abb",
+      "name": "Append or update row in sheet (availabe)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 368652982,
+          "mode": "list",
+          "cachedResultName": "بيانات المصممين",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=368652982"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "حالة المصمم": "غير متوفر",
+            "Chat ID": "={{ $json['Chat ID'] }}"
+          },
+          "matchingColumns": [
+            "Chat ID"
+          ],
+          "schema": [
+            {
+              "id": "اسم المصمم",
+              "displayName": "اسم المصمم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Chat ID",
+              "displayName": "Chat ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "حالة المصمم",
+              "displayName": "حالة المصمم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "عدد التصاميم المنجزة",
+              "displayName": "عدد التصاميم المنجزة",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        -64
+      ],
+      "id": "3005ab99-8b9d-4f18-9f9b-a7eede96fa85",
+      "name": "Append or update row in sheet (unavailabe)1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "=تم تحديث حالتك بنجاح إلى (غير متوفر) في النظام ✅",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "العودة إلى القائمة الرئيسية",
+                    "additionalFields": {
+                      "callback_data": "main_menu"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        832,
+        -64
+      ],
+      "id": "63937e59-947a-4107-a702-8b9995f5c25d",
+      "name": "Status updated successfully (unavailabe)",
+      "webhookId": "b87065a0-2f59-4f4d-b451-a737895374a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "=تم تحديث حالتك بنجاح إلى (متوفر) في النظام  ✅",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "العودة إلى القائمة الرئيسية",
+                    "additionalFields": {
+                      "callback_data": "main_menu"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        832,
+        -240
+      ],
+      "id": "bc6a9151-fb98-4909-a771-dc165c7175f3",
+      "name": "Status updated successfully (available)",
+      "webhookId": "b87065a0-2f59-4f4d-b451-a737895374a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\n\n/**\n * تنظيف النص\n */\nconst clean = (val) => {\n  if (!val) return \"\";\n  return String(val).trim().replace(/\\s+/g, \" \");\n};\n\n/**\n * تحويل التاريخ\n */\nconst parseDate = (str) => {\n  if (!str) return 0;\n  try {\n    return new Date(clean(str).replace(\" \", \"T\")).getTime() || 0;\n  } catch {\n    return 0;\n  }\n};\n\n/**\n * استبعاد المكتمل\n */\nconst filtered = rows.filter(item => clean(item.json[\"حالة الطلب\"]) !== \"مكتمل\");\n\n/**\n * تقسيم الطلبات\n */\nconst urgentInProgress = [];\nconst normalInProgress = [];\nconst pendingOrders = [];\n\nfiltered.forEach(item => {\n  const urgent = clean(item.json[\"طلب مستعجل\"]) === \"نعم\";\n  const status = clean(item.json[\"حالة الطلب\"]);\n\n  if (urgent && status === \"قيد التنفيذ\") {\n    urgentInProgress.push(item);\n  } else if (!urgent && status === \"قيد التنفيذ\") {\n    normalInProgress.push(item);\n  } else if (status.includes(\"معلق\")) {\n    pendingOrders.push(item);\n  }\n});\n\n/**\n * ترتيب\n */\nconst sortByDate = (list) => {\n  return list.sort((a, b) => {\n    return parseDate(a.json[\"تاريخ ووقت الطلب\"]) - parseDate(b.json[\"تاريخ ووقت الطلب\"]);\n  });\n};\n\nsortByDate(urgentInProgress);\nsortByDate(normalInProgress);\nsortByDate(pendingOrders);\n\n/**\n * بناء القائمة\n */\nlet text = \"اختر الطلب:\\n\\n\";\nconst orders = [];\nlet counter = 1;\n\n// مستعجل\ntext += \"الطلبات المستعجلة (24 ساعة):\\n\\n\";\nurgentInProgress.forEach(item => {\n  text += `${counter}. 🔥${clean(item.json[\"رقم الطلب\"])} (قيد التنفيذ)\\n`;\n  orders.push(item.json);\n  counter++;\n});\n\nif (urgentInProgress.length) text += \"\\n\";\n\n// عادي\ntext += \"طلبات قيد التنفيذ:\\n\\n\";\nnormalInProgress.forEach(item => {\n  text += `${counter}. ${clean(item.json[\"رقم الطلب\"])} (قيد التنفيذ)\\n`;\n  orders.push(item.json);\n  counter++;\n});\n\nif (normalInProgress.length) text += \"\\n\";\n\n// معلق\ntext += \"الطلبات الجديدة (معلقة):\\n\\n\";\npendingOrders.forEach(item => {\n  text += `${counter}. ${clean(item.json[\"رقم الطلب\"])} (${clean(item.json[\"حالة الطلب\"])})\\n`;\n  orders.push(item.json);\n  counter++;\n});\n\n/**\n * إذا ما فيه طلبات\n */\nif (orders.length === 0) {\n  return [\n    {\n      json: {\n        message: \"لا توجد طلبات متاحة في القائمة حالياً\"\n      }\n    }\n  ];\n}\n\n/**\n * تعليمات المستخدم\n */\ntext += \"\\nاكتب رقم الطلب (مثال: 3)\";\n\n/**\n * الإخراج\n */\nreturn [\n  {\n    json: {\n      message: text.trim(),\n      orders: orders\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        112
+      ],
+      "id": "cd332306-8ce5-4129-8bdd-e899f4374921",
+      "name": "Code in JavaScript (formating all orders)"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "طلبات التصميم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        816
+      ],
+      "id": "9eae6933-a01e-4417-ba79-93adb3ce598e",
+      "name": "Get row(s) in sheet (Design Orders)1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "={{ $json.message }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "معلق",
+                    "additionalFields": {
+                      "callback_data": "pending"
+                    }
+                  },
+                  {
+                    "text": "قيد التنفيذ",
+                    "additionalFields": {
+                      "callback_data": "in_progress"
+                    }
+                  },
+                  {
+                    "text": "مكتمل",
+                    "additionalFields": {
+                      "callback_data": "completed"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "الرجوع إلى قائمة الطلبات",
+                    "additionalFields": {
+                      "callback_data": "view_orders"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1456,
+        672
+      ],
+      "id": "ae8562f9-9c61-453b-b6e9-c93b8b911ef8",
+      "name": "After select order no, display order's details ",
+      "webhookId": "d7bc5712-a1d1-4853-b9bb-07f89d12ba43",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// النص القادم من التليجرام\nconst userInput = $('Telegram Trigger').first().json.message.text.trim();\n\n// تحويل المدخل لرقم (Index)\nconst index = parseInt(userInput, 10) - 1;\n\n// جلب الطلبات\nconst orders = $input.first().json.orders;\n\nif (!orders || orders.length === 0) {\n  return [{ json: { message: \"لا توجد طلبات متاحة في القائمة حالياً.\" } }];\n}\n\nif (isNaN(index) || index < 0 || index >= orders.length) {\n  return [{ json: { message: \"0\" } }];\n}\n\nconst order = orders[index];\n\n// تقسيم النص بالفاصلة وجعل كل عنصر في سطر مستقل بدون أي نقاط\nconst formattedDetails = order[\"تفاصيل الطلب\"] \n  ? order[\"تفاصيل الطلب\"].split(/[،,]/).map(item => item.trim()).join('\\n- ')\n  : '';\n\n// صياغة الرسالة النهائية\nconst message = `\n\n**تفاصيــــــــل الطلب**\nــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ\n\n- **رقم الطلب** ${order[\"رقم الطلب\"]}\n\n- **تاريخ الطلب:** ${order[\"تاريخ ووقت الطلب\"]}\n- **حالة الطلب:** ${order[\"حالة الطلب\"]}\n- **أولوية الطلب:** ${order[\"طلب مستعجل\"] === \"نعم\" ? \"مستعجل\" : \"عادي\"}\n\n- **العميل:** ${order[\"اسم العميل\"]}\n- **رقم التواصل:** ${order[\"رقم الهاتف\"]}\n\n- ${formattedDetails}\n- **المرفقات:** ${order[\"مرفقات\"] || 'لا توجد'}\n\n- **السعر:** ${order[\"السعر\"]}\n\nــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــــ\n\nهل تود تحديث حالة الطلب؟\n\n`;\n\nreturn [\n  {\n    json: {\n      message: message.trim(),\n      order: order\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        816
+      ],
+      "id": "b06191b8-5cfc-4caa-8b8e-2e76af42e83d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all();\n\n/**\n * تنظيف النص\n * Clean text\n */\nconst clean = (val) => {\n  if (!val) return \"\";\n  return String(val).trim().replace(/\\s+/g, \" \");\n};\n\n/**\n * تحويل التاريخ إلى رقم\n * Convert date to timestamp\n */\nconst parseDate = (str) => {\n  if (!str) return 0;\n  try {\n    return new Date(clean(str).replace(\" \", \"T\")).getTime() || 0;\n  } catch {\n    return 0;\n  }\n};\n\n/**\n * استبعاد الطلبات المكتملة\n * Exclude completed orders\n */\nconst filtered = rows.filter(item => clean(item.json[\"حالة الطلب\"]) !== \"مكتمل\");\n\n/**\n * تقسيم الطلبات إلى ثلاث مجموعات:\n * 1. مستعجل + قيد التنفيذ\n * 2. غير مستعجل + قيد التنفيذ\n * 3. معلق (جديد)\n */\nconst urgentInProgress = [];\nconst normalInProgress = [];\nconst pendingOrders = [];\n\nfiltered.forEach(item => {\n  const urgent = clean(item.json[\"طلب مستعجل\"]) === \"نعم\";\n  const status = clean(item.json[\"حالة الطلب\"]);\n\n  if (urgent && status === \"قيد التنفيذ\") {\n    urgentInProgress.push(item);\n  } else if (!urgent && status === \"قيد التنفيذ\") {\n    normalInProgress.push(item);\n  } else if (status.includes(\"معلق\")) {\n    pendingOrders.push(item);\n  }\n});\n\n/**\n * ترتيب داخل كل مجموعة حسب التاريخ (الأقدم أولاً)\n * Sort each group by date (oldest first)\n */\nconst sortByDate = (list) => {\n  return list.sort((a, b) => {\n    const dateA = parseDate(a.json[\"تاريخ ووقت الطلب\"]);\n    const dateB = parseDate(b.json[\"تاريخ ووقت الطلب\"]);\n    return dateA - dateB;\n  });\n};\n\nsortByDate(urgentInProgress);\nsortByDate(normalInProgress);\nsortByDate(pendingOrders);\n\n/**\n * بناء النص النهائي\n * Build final message\n */\nlet text = \"اختر الطلب:\\n\\n\";\nconst orders = [];\nlet counter = 1;\n\n/**\n * 1. مستعجل + قيد التنفيذ\n */\ntext += \"الطلبات المستعجلة (24 ساعة):\\n\\n\";\n\nurgentInProgress.forEach(item => {\n  const order = clean(item.json[\"رقم الطلب\"]);\n  text += `${counter}. 🔥 ${order} (قيد التنفيذ)\\n`;\n  orders.push(item.json);\n  counter++;\n});\n\n/**\n * فصل\n */\nif (urgentInProgress.length > 0) text += \"\\n\";\n\n/**\n * 2. غير مستعجل + قيد التنفيذ\n */\n\ntext += \"طلبات قيد التنفيذ:\\n\\n\";\n\nnormalInProgress.forEach(item => {\n  const order = clean(item.json[\"رقم الطلب\"]);\n  text += `${counter}. ${order} (قيد التنفيذ)\\n`;\n  orders.push(item.json);\n  counter++;\n});\n\n/**\n * فصل\n */\nif (normalInProgress.length > 0) text += \"\\n\";\n\n/**\n * 3. الطلبات الجديدة (معلقة)\n */\ntext += \"الطلبات الجديدة (معلَقة):\\n\\n\";\n\npendingOrders.forEach(item => {\n  const order = clean(item.json[\"رقم الطلب\"]);\n  const status = clean(item.json[\"حالة الطلب\"]);\n\n  text += `${counter}. ${order} (${status})\\n`;\n  orders.push(item.json);\n  counter++;\n});\n\n/**\n * تعليمات المستخدم\n */\ntext += \"\\nاكتب رقم الطلب (مثال: 3)\";\n\n/**\n * الإخراج\n */\nreturn [\n  {\n    json: {\n\n      orders: orders\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        832,
+        816
+      ],
+      "id": "a11985ae-9111-4f1b-bccd-721190332388",
+      "name": "Code in JavaScript (formating all orders)1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "طلبات التصميم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "حالة الطلب": "معلق",
+            "رقم الطلب": "={{ $json.order_id.ai }}"
+          },
+          "matchingColumns": [
+            "رقم الطلب"
+          ],
+          "schema": [
+            {
+              "id": "رقم الطلب",
+              "displayName": "رقم الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "اسم العميل",
+              "displayName": "اسم العميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "رقم الهاتف",
+              "displayName": "رقم الهاتف",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "تفاصيل الطلب",
+              "displayName": "تفاصيل الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "مرفقات",
+              "displayName": "مرفقات",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "السعر",
+              "displayName": "السعر",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "تاريخ ووقت الطلب",
+              "displayName": "تاريخ ووقت الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "طلب مستعجل",
+              "displayName": "طلب مستعجل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "تاريخ التسليم",
+              "displayName": "تاريخ التسليم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "حالة الطلب",
+              "displayName": "حالة الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ملف التصميم",
+              "displayName": "ملف التصميم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1232,
+        288
+      ],
+      "id": "71ee8e6d-e63a-4949-b878-b174ccc700a5",
+      "name": "Append or update row in sheet (pending)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "طلبات التصميم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 0,
+            "حالة الطلب": "قيد التنفيذ",
+            "رقم الطلب": "={{ $json.order_id.ai }}"
+          },
+          "matchingColumns": [
+            "رقم الطلب"
+          ],
+          "schema": [
+            {
+              "id": "رقم الطلب",
+              "displayName": "رقم الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "اسم العميل",
+              "displayName": "اسم العميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "رقم الهاتف",
+              "displayName": "رقم الهاتف",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تفاصيل الطلب",
+              "displayName": "تفاصيل الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "مرفقات",
+              "displayName": "مرفقات",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "السعر",
+              "displayName": "السعر",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تاريخ ووقت الطلب",
+              "displayName": "تاريخ ووقت الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "طلب مستعجل",
+              "displayName": "طلب مستعجل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تاريخ التسليم",
+              "displayName": "تاريخ التسليم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "حالة الطلب",
+              "displayName": "حالة الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ملف التصميم",
+              "displayName": "ملف التصميم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1232,
+        464
+      ],
+      "id": "b6163396-22cd-4b2e-ac35-9f0619c360f1",
+      "name": "Append or update row in sheet (in_progress)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "طلبات التصميم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 0
+          },
+          "matchingColumns": [
+            "Chat ID"
+          ],
+          "schema": [
+            {
+              "id": "رقم الطلب",
+              "displayName": "رقم الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "اسم العميل",
+              "displayName": "اسم العميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "رقم الهاتف",
+              "displayName": "رقم الهاتف",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تفاصيل الطلب",
+              "displayName": "تفاصيل الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "مرفقات",
+              "displayName": "مرفقات",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "السعر",
+              "displayName": "السعر",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تاريخ ووقت الطلب",
+              "displayName": "تاريخ ووقت الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "طلب مستعجل",
+              "displayName": "طلب مستعجل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تاريخ التسليم",
+              "displayName": "تاريخ التسليم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "حالة الطلب",
+              "displayName": "حالة الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ملف التصميم",
+              "displayName": "ملف التصميم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "رابط التصميم",
+              "displayName": "رابط التصميم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        1168
+      ],
+      "id": "319e6e4a-ca6d-4b57-8bdb-c5ae8c9db80e",
+      "name": "Append or update row in sheet (The Design Link)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "662b6449-52dc-41bc-afb0-bc0317be512d",
+              "leftValue": "={{ $json.message }}",
+              "rightValue": "0",
+              "operator": {
+                "type": "string",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1232,
+        816
+      ],
+      "id": "e27fc934-b974-4791-aa36-b239bd9dbc44",
+      "name": "If the number is true"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+        "text": "=عذراً، يبدو أن الرقم المدخل غير صحيح. يرجى اختيار رقم الطلب الصحيح من القائمة.",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "الرجوع إلى قائمة الطلبات",
+                    "additionalFields": {
+                      "callback_data": "view_orders"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1456,
+        848
+      ],
+      "id": "b100a171-47b9-47e2-a8d6-17ae2d2df941",
+      "name": "The number is false",
+      "webhookId": "d7bc5712-a1d1-4853-b9bb-07f89d12ba43",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "insertMode": "override",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "ai",
+              "message": "={{ $json.order_id }}"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        1808,
+        672
+      ],
+      "id": "02591840-0ca4-4adf-ae5f-7d9b8ddeac84",
+      "name": "Chat Memory Manager"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "contextWindowLength": 1
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        2016,
+        864
+      ],
+      "id": "e1157758-7ba4-4ffe-b10b-07bd6f3b2e28",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $json.message || \"\";\n\n// نبحث عن رقم الطلب\nconst match = text.match(/رقم الطلب\\*\\*\\s*(ORD-\\d+)/);\n\nconst orderId = match ? match[1] : null;\n\nreturn [\n  {\n    json: {\n      order_id: orderId\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1648,
+        672
+      ],
+      "id": "a9a24139-674a-454c-bef0-927b64d62f36",
+      "name": "Code in JavaScript4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        288
+      ],
+      "id": "1c1099dc-cca2-425b-b9e0-b229ecd196d5",
+      "name": "Chat Memory Manager1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        464
+      ],
+      "id": "7ddb6664-152c-42eb-ac08-776c456d4c43",
+      "name": "Chat Memory Manager2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const messages = $input.first().json.messages || [];\n\nlet orderId = null;\n\nif (messages.length > 0) {\n  orderId = messages[messages.length - 1];\n}\n\nreturn [\n  {\n    json: {\n      order_id: orderId\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        464
+      ],
+      "id": "83ab3afa-60c1-45b8-a707-4f0df2a96ab9",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const messages = $input.first().json.messages || [];\n\nlet orderId = null;\n\nif (messages.length > 0) {\n  orderId = messages[messages.length - 1];\n}\n\nreturn [\n  {\n    json: {\n      order_id: orderId\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        288
+      ],
+      "id": "2b29daa3-4a6c-457c-be39-dab8636597e2",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "=تم تحديث حالة الطلب إلى (معلق) بنجاح في النظام ✅",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "العودة إلى القائمة الرئيسية",
+                    "additionalFields": {
+                      "callback_data": "main_menu"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1424,
+        288
+      ],
+      "id": "5f201a47-6995-4adb-bf23-e6b3a92d168c",
+      "name": "Status updated successfully (pending)",
+      "webhookId": "b87065a0-2f59-4f4d-b451-a737895374a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "=تم تحديث حالة الطلب إلى (قيد التنفيذ) بنجاح في النظام ✅",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "العودة إلى القائمة الرئيسية",
+                    "additionalFields": {
+                      "callback_data": "main_menu"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1424,
+        464
+      ],
+      "id": "ccfcab5e-3ad8-456f-967b-8f19dedcb799",
+      "name": "Status updated successfully (in_progress)",
+      "webhookId": "b87065a0-2f59-4f4d-b451-a737895374a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        1008
+      ],
+      "id": "41910a25-5980-4234-9f43-703d2d33ea07",
+      "name": "Chat Memory Manager4"
+    },
+    {
+      "parameters": {
+        "jsCode": "const messages = $input.first().json.messages || [];\n\nlet orderId = null;\n\nif (messages.length > 0) {\n  orderId = messages[messages.length - 1];\n}\n\nreturn [\n  {\n    json: {\n      order_id: orderId\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        1008
+      ],
+      "id": "43e92a1b-e6cc-4620-8a36-f9e283ad5b51",
+      "name": "Code in JavaScript5"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "=تم تحديث حالة الطلب إلى (مكتمل) بنجاح في النظام ✅",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "العودة إلى القائمة الرئيسية",
+                    "additionalFields": {
+                      "callback_data": "main_menu"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2064,
+        1008
+      ],
+      "id": "661f70c7-1267-4694-b461-c4b6faa94e24",
+      "name": "Status updated successfully (completed)1",
+      "webhookId": "b87065a0-2f59-4f4d-b451-a737895374a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message?.chat?.id || $('Telegram Trigger').item.json.callback_query?.message?.chat?.id }}",
+        "text": "=يرجى إرسال ملف التصميم لتحديث حالة الطلب إلى (مكتمل).\n\nالخيارات المتاحة:\n• إرسال ملف (PNG، PDF، أو GIF).\n• إرفاق رابط (Canva، Google Drive، أو أي رابط مباشر للتصميم).",
+        "replyMarkup": "forceReply",
+        "forceReply": {},
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        624
+      ],
+      "id": "23de7c87-2712-4a4f-9b9b-0ff9d3da6b4f",
+      "name": "pls send msg to be completed",
+      "webhookId": "b87065a0-2f59-4f4d-b451-a737895374a6",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "طلبات التصميم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": 0,
+            "حالة الطلب": "مكتمل",
+            "رقم الطلب": "={{ $('Code in JavaScript5').item.json.order_id.ai }}",
+            "ملف التصميم": "={{ $json.webViewLink }}",
+            "رابط التصميم": "=",
+            "تاريخ التسليم": "={{ new Date().toISOString().slice(0,16).replace('T',' ') }}"
+          },
+          "matchingColumns": [
+            "رقم الطلب"
+          ],
+          "schema": [
+            {
+              "id": "رقم الطلب",
+              "displayName": "رقم الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "اسم العميل",
+              "displayName": "اسم العميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "رقم الهاتف",
+              "displayName": "رقم الهاتف",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تفاصيل الطلب",
+              "displayName": "تفاصيل الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "مرفقات",
+              "displayName": "مرفقات",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "السعر",
+              "displayName": "السعر",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تاريخ ووقت الطلب",
+              "displayName": "تاريخ ووقت الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "طلب مستعجل",
+              "displayName": "طلب مستعجل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "تاريخ التسليم",
+              "displayName": "تاريخ التسليم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "حالة الطلب",
+              "displayName": "حالة الطلب",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ملف التصميم",
+              "displayName": "ملف التصميم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "رابط التصميم",
+              "displayName": "رابط التصميم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1664,
+        1008
+      ],
+      "id": "159c4d48-bf45-45dc-9bde-8b4d0dfe14c4",
+      "name": "Append or update row in sheet (The Design File)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ \n$('Telegram Trigger').item.json.message.document?.file_id ||\n$('Telegram Trigger').item.json.message.video?.file_id ||\n$('Telegram Trigger').item.json.message.animation?.file_id ||\n$('Telegram Trigger').item.json.message.photo?.slice(-1)[0]?.file_id\n}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1232,
+        1008
+      ],
+      "id": "a36204f5-5da8-46d3-8d8b-bd64f33d2ad6",
+      "name": "Get a file",
+      "webhookId": "df050fc0-475a-43c0-b2bd-4917ff108331",
+      "credentials": {
+        "telegramApi": {
+          "id": "ZNxj77yOow7sTDFb",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Code in JavaScript5').item.json.order_id.ai + \".\" + $binary.data.fileExtension }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "design_files",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1lTDeXszNbf1ywbN3Jd-gerQxSCIOTbHh"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1440,
+        1008
+      ],
+      "id": "402eb77d-3929-4b58-b831-77655b2e4ac0",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "zYSPP9mynuBKwAIE",
+          "name": "Google Drive account - Save Design Files"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Althuraya Invitations Assistant WhatsApp Bot",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 368652982,
+          "mode": "list",
+          "cachedResultName": "بيانات المصممين",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1_QnX5VP_YdelRgbnJJ_Qv2iKtwPVzGbS16wQ4Y0Gjjk/edit#gid=368652982"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Chat ID": "={{ $('Telegram Trigger').item.json.message.from.id }}",
+            "عدد التصاميم المنجزة": "={{(parseInt($('Get row(s) in sheet (Designers)').item.json[\"عدد التصاميم المنجزة\"])||0)+1}}"
+          },
+          "matchingColumns": [
+            "Chat ID"
+          ],
+          "schema": [
+            {
+              "id": "اسم المصمم",
+              "displayName": "اسم المصمم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Chat ID",
+              "displayName": "Chat ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "حالة المصمم",
+              "displayName": "حالة المصمم",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "عدد التصاميم المنجزة",
+              "displayName": "عدد التصاميم المنجزة",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1872,
+        1008
+      ],
+      "id": "de34ffd8-7fda-4ac5-993f-c80300069376",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "3MIRF7fbfrvO4Gb7",
+          "name": "Google Sheets OAuth2 API - Althuraya Invitations Assistant WhatsApp Bot"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet (Designers)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Chat ID": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejection Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet (Designers)": {
+      "main": [
+        [
+          {
+            "node": "Check Chat ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Welcome Message": {
+      "main": [
+        []
+      ]
+    },
+    "View orders in one message": {
+      "main": [
+        []
+      ]
+    },
+    "Get row(s) in sheet (Design Orders)": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript (formating all orders)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "update designer status (available or unavailable)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append or update row in sheet (availabe)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append or update row in sheet (unavailabe)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet (Design Orders)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chat Memory Manager1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chat Memory Manager2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "pls send msg to be completed",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get row(s) in sheet (Design Orders)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chat Memory Manager4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append or update row in sheet (The Design Link)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Welcome Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet (unavailabe)1": {
+      "main": [
+        [
+          {
+            "node": "Status updated successfully (unavailabe)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet (availabe)": {
+      "main": [
+        [
+          {
+            "node": "Status updated successfully (available)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript (formating all orders)": {
+      "main": [
+        [
+          {
+            "node": "View orders in one message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet (Design Orders)1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript (formating all orders)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If the number is true",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript (formating all orders)1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If the number is true": {
+      "main": [
+        [
+          {
+            "node": "After select order no, display order's details ",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code in JavaScript4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "The number is false",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Chat Memory Manager",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Chat Memory Manager1",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Chat Memory Manager2",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Chat Memory Manager4",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript4": {
+      "main": [
+        [
+          {
+            "node": "Chat Memory Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Memory Manager1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet (pending)": {
+      "main": [
+        [
+          {
+            "node": "Status updated successfully (pending)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Memory Manager2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet (in_progress)": {
+      "main": [
+        [
+          {
+            "node": "Status updated successfully (in_progress)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet (in_progress)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet (pending)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Memory Manager4": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript5": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet (The Design File)": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet (The Design File)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Status updated successfully (completed)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "adb042b5-34b4-4eb4-a421-4d6e7ab2bd91",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "535b87cf8f360a16c4b306721014f605b37b9c4ba1a7eb5f5d19b5cbde6ecdc9"
+  },
+  "id": "QgTNYmImYN8yl3iJ",
+  "tags": [
+    {
+      "updatedAt": "2026-03-30T12:12:36.005Z",
+      "createdAt": "2026-03-30T12:12:36.005Z",
+      "id": "NKnk9oIBDXVA9Ljz",
+      "name": "Althuraya"
+    }
+  ]
+}

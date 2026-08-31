@@ -1,0 +1,610 @@
+{
+  "name": "Pro Autonomous Recruiter",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "تقديم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "ebf3863e-2bb1-4199-a4d6-b0a5761ba571",
+      "name": "Read Sent Companies",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        -272,
+        3312
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const keywords = [\n  \"شركات هندسة برمجيات في الرياض\", \"شركات تحليل أعمال تقنية في الرياض\",\n  \"شركات اختبار البرمجيات وضمان الجودة في الرياض\", \"شركات تطوير تطبيقات الهاتف في الرياض\",\n  \"شركات تطوير الويب في الرياض\", \"شركات ذكاء اصطناعي وأتمتة في الرياض\",\n  \"شركات تقنية وحلول SaaS في الرياض\", \"فرص تدريب هندسة برمجيات في الرياض\",\n  \"Software engineering companies in Riyadh\", \"Business Analyst roles in tech startups Riyadh\",\n  \"Software testing and QA companies in Riyadh\", \"AI and automation tech companies in Riyadh\",\n  \"Full-stack development agencies in Riyadh\", \"SaaS companies in Riyadh\",\n  \"Mobile app development companies in Riyadh\", \"Tech startups in Riyadh\"\n];\n\nconst randomKeyword = keywords[Math.floor(Math.random() * keywords.length)];\nreturn [{ json: { keyword: randomKeyword } }];"
+      },
+      "id": "dab635d2-2c7e-40b2-9965-7b989fe56389",
+      "name": "Generate Keyword",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -80,
+        3312
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/compass~crawler-google-places/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"searchStringsArray\": [\n    \"{{ $json.keyword }}\"\n  ],\n  \"maxCrawledPlacesPerSearch\": 20\n}",
+        "options": {}
+      },
+      "id": "a1ccbc89-5ddf-4ee6-9bb9-172dbb63ff7d",
+      "name": "1. Find Tech Companies",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        128,
+        3312
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const sheetItems = $('Read Sent Companies').all();\nconst previousCompanies = sheetItems.map(item => item.json[\"اسم الشركة\"] || item.json[\"اسم الشركه\"]).filter(name => name);\n\nlet newCompanies = $input.all().filter(item => {\n  const companyName = item.json.title;\n  const website = item.json.website; \n  \n  // تجاهل الشركة إذا ما كان لها اسم أو موقع إلكتروني\n  if (!companyName || !website) return false; \n  \n  // التحقق من عدم تكرار الشركة\n  return !previousCompanies.includes(companyName);\n});\n\n// أخذ أول 5 شركات جديدة فقط\nreturn newCompanies.slice(0, 5);\n"
+      },
+      "id": "c59c3c2f-4e2e-400e-9ad1-078c42241a2f",
+      "name": "Deduplicate & Limit",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        3312
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "4156dd4f-5f1e-4029-a763-d186ff99b17a",
+      "name": "Process 1 by 1",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        528,
+        3312
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "id": "a9116225-ea40-4025-8038-52db07972e2b",
+      "name": "Wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        3312
+      ],
+      "webhookId": "8cf6675c-f6e8-4b00-bacf-1e8ed9d32eb9"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vdrmota~contact-info-scraper/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN&memory=1024",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"startUrls\": [\n    {\n      \"url\": \"{{ $json.website }}\"\n    }\n  ],\n  \"maxRequestsPerStartUrl\": 15,\n  \"maxDepth\": 2\n}",
+        "options": {
+          "timeout": 600000
+        }
+      },
+      "id": "1f42de5a-aedd-4692-aac5-6be58246fd3b",
+      "name": "2. Scrape Emails",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        928,
+        3312
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Ruba-Fayez-Mahfoudh.pdf",
+          "cachedResultUrl": "https://drive.google.com/file/d/1xfKz2NXsddTCbfWjXqmGh9ATEl5Nvhik/view?usp=drivesdk"
+        },
+        "options": {
+          "binaryPropertyName": "CV"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2128,
+        3296
+      ],
+      "id": "eabded8d-4234-4dfc-9279-89244b8ae2c1",
+      "name": "Download CV",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "jMWmBkejBrEr417q",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('2. Scrape Emails').item.json.emails.join(', ') }}",
+        "subject": "=Software Engineering Application - Ruba Fayez Mahfoudh",
+        "emailType": "text",
+        "message": "={{ $('AI Write Email1').item.json.text }}\n\nBest regards,\n\nRuba Fayez\nSoftware Engineering Graduate\n0572924387",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "CV"
+              }
+            ]
+          }
+        }
+      },
+      "id": "4882ef7c-676b-48db-847e-d3e9b7e78078",
+      "name": "Send Application Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2352,
+        3312
+      ],
+      "webhookId": "8cf6675c-f6e8-4b00-bacf-1e8ed9d32eb9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "HHGZGZOx8cUaW2SL",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "تقديم",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "الورقة1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/12BJSJQ37gbGx-ZtjLP_gTmDqL9w3huMTpvTUc5L994c/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "اسم الشركة": "={{ $('Process 1 by 1').item.json.title }}",
+            "رساله الايميل": "={{ $('AI Write Email1').item.json.text }}",
+            "الايميل ": "={{ $('2. Scrape Emails').item.json.emails.join(', ') }}",
+            "الحاله": "تم الإرسال"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "اسم الشركة",
+              "displayName": "اسم الشركة",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "رساله الايميل",
+              "displayName": "رساله الايميل",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "الايميل ",
+              "displayName": "الايميل ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "الحاله",
+              "displayName": "الحاله",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "4c39eb6b-a997-43ce-bbaa-94baed6a1a39",
+      "name": "Save to Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2544,
+        3312
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "fgZU25Nc6hT3pekK",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8-15 * * *"
+            }
+          ]
+        }
+      },
+      "id": "932e36d2-33ba-44bc-a06b-bc0df3de188c",
+      "name": "Schedule (Daily at 9 AM)1",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -480,
+        3312
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "summary",
+              "name": "summary",
+              "value": "=Processed {{ $input.all().length }} emails successfully",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c7804529-538b-4bf7-ab7c-7be542562ffa",
+      "name": "Completion Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        784,
+        3104
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a7bb139a-760c-49ab-aa23-1334e0ad87b2",
+              "leftValue": "={{ $json.emails[0] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1152,
+        3328
+      ],
+      "id": "b19157a9-e08d-4cfe-a043-941341909ed6",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Output exactly the following email template, replacing '[Company]' with the company name '{{ $('Process 1 by 1').item.json.title }}'. Do NOT add any subject line or sign-off at the end, just output the body text.\n\nTemplate:\nDear [Company] Hiring Team,\n\nI hope this email finds you well.\n\nI am writing to express my strong interest in joining your distinguished team for a full-time position or an internship program in a Software Engineering or Business Analysis capacity. As a fresh Software Engineering graduate from King Saud University, I have consistently strived to achieve milestones that combine technical and analytical skills, such as proudly representing my university in the national \"Thakaa U\" program.\n\nHaving closely followed [Company]’s projects and innovative digital solutions, I believe my background provides a strategic advantage in business analysis: the ability to serve as the ideal liaison between business stakeholders and technical teams.\n\nDuring my completed internships at Al-Thuraya and Netways, I gained practical experience in requirements elicitation, drafting Business Requirements Documents (BRD), and aligning technical system capabilities with project objectives. Furthermore, my hands-on experience developing integrated applications, such as the \"Yaqadha\" app and the \"Taleeq\" game, has enabled me to master analyzing user needs, designing system workflows, and conducting QA & Testing to ensure the final product meets the initial requirements.\n\nMy technical proficiency allows me to translate complex business needs into clear, precise technical specifications. I am highly motivated to leverage my analytical mindset and problem-solving skills to contribute to building practical solutions that enhance efficiency and user experience at [Company].\n\nI have attached my resume for your consideration to provide more details about my projects and background. I would welcome the opportunity to discuss how my skills can support your current and future goals.\n\nThank you for your time and consideration. I look forward to hearing from you.\n\nNote: In the spirit of automation, this email was delivered through an automated workflow, one small example of the technologies I enjoy building and working with.",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1520,
+        3056
+      ],
+      "id": "885eeaf3-720b-4164-aec1-eb270a5a1998",
+      "name": "AI Write Email1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1520,
+        3280
+      ],
+      "id": "1045d979-ba7a-457a-ada0-9c4361fecf5f",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qIo9eEglnLWHRlSl",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        3280
+      ],
+      "id": "29a5ee8c-b169-4cce-9e66-f8a0235acc63",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "qIo9eEglnLWHRlSl",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Read Sent Companies": {
+      "main": [
+        [
+          {
+            "node": "Generate Keyword",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Keyword": {
+      "main": [
+        [
+          {
+            "node": "1. Find Tech Companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "1. Find Tech Companies": {
+      "main": [
+        [
+          {
+            "node": "Deduplicate & Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deduplicate & Limit": {
+      "main": [
+        [
+          {
+            "node": "Process 1 by 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process 1 by 1": {
+      "main": [
+        [
+          {
+            "node": "Completion Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "2. Scrape Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Scrape Emails": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download CV": {
+      "main": [
+        [
+          {
+            "node": "Send Application Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Application Email": {
+      "main": [
+        [
+          {
+            "node": "Save to Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Sheets": {
+      "main": [
+        [
+          {
+            "node": "Process 1 by 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule (Daily at 9 AM)1": {
+      "main": [
+        [
+          {
+            "node": "Read Sent Companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Write Email1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Process 1 by 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Write Email1": {
+      "main": [
+        [
+          {
+            "node": "Download CV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Write Email1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Write Email1",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "eb961b8f-051a-43e4-85f1-5dde14267d79",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ce96327e03e562162951f9352a2bc24a43572ddb18aa55275e8eb379def3c281"
+  },
+  "nodeGroups": [],
+  "id": "yG4qwpkwiMls90Fq",
+  "tags": []
+}
